@@ -77,3 +77,8 @@ _build/gbwm_deck/*.pdf
 
 # 기말 팀 프로젝트 덱 빌드 스크립트·그림은 로컬에만 둔다 (덱 PDF와 중복).
 _build/final_project_deck/
+
+# 과제 예시 MVP(채점 기준값이 보임)는 마감 뒤 공개, 기준 구현(정답 수치)은 비공개 — 로컬에만 둔다.
+Assignment/W13_특강_Assignment/2_Example_MVP/
+특강/특강VIII_총포트폴리오접근TPA/4_W15_TPA_Assignments/2_Example_MVP/
+특강/특강VIII_총포트폴리오접근TPA/4_W15_TPA_Assignments/4_Reference_Python/
