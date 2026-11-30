@@ -21,6 +21,28 @@
 
 폴더 안 `README.md`가 받은 원본 안내다(앱의 IRP Z 계산 가정, 보고서 버튼 제약 포함).
 
+## 03_세금효율투자3부작_계좌배치·실현시점·세후전략 (2026-11-29 다운로드)
+
+계좌배치(어디에) → 실현 시점(언제·무엇을 팔까) → 두 결정을 묶은 실행 전략의 세 편. 한국 세제 2026-11-29 기준.
+
+| 자료 | 쪽 | 무엇을 다루나 |
+|---|---:|---|
+| [`Tax_Efficient_Investing_Comprehensive_Notes_KR.md`](03_세금효율투자3부작_계좌배치·실현시점·세후전략/Tax_Efficient_Investing_Comprehensive_Notes_KR.md) | — | **종합 강의노트** — 세 편 전체를 한 문서로(여섯 가지 메시지부터) |
+| [`1_Huang계좌배치/…Deck.pdf`](03_세금효율투자3부작_계좌배치·실현시점·세후전략/1_Huang계좌배치/Huang_Tax_Efficient_Investing_Deck.pdf) | 84 | **세금 효율적 투자** — Huang(2008) 계좌배치 모형과 정교화, 한국 적용, TDF 확장. 손계산 워크북 [`…Workbook.pdf`](03_세금효율투자3부작_계좌배치·실현시점·세후전략/1_Huang계좌배치/Huang_Tax_Efficient_Investing_Workbook.pdf) 19쪽 (PDF만 받음, 글꼴 Noto Sans CJK) |
+| [`2_TaxTiming실현시점/Tax_Timing_Deck.pdf`](03_세금효율투자3부작_계좌배치·실현시점·세후전략/2_TaxTiming실현시점/Tax_Timing_Deck.pdf) | 56 | **Tax Timing — 언제, 무엇을 팔 것인가** — Ang(2014) 12장 · Constantinides(1983·1984), 과세이연 · 동결효과 · 택스로스 하베스팅 · 한국 해외주식 기본공제 · 대주주 판정 · 증여 이월과세, Claude Code 구현. 워크북 14쪽, 강의노트 II판 md (pptx 함께) |
+| [`3_세후전략·ETF분할모형/Tax_Aware_Strategy_Deck.pdf`](03_세금효율투자3부작_계좌배치·실현시점·세후전략/3_세후전략·ETF분할모형/Tax_Aware_Strategy_Deck.pdf) | 65 | **세후 투자전략과 절세 분할 매수 모형** — 자산배분 · 계좌배치 · 실현 시점을 실행 전략으로, 선입선출 아래 ETF 바구니 최적화. 워크북 14쪽, 전략 제안 `Tax_Aware_Strategy_Proposals_KR.md`, 모형 수식 설계 `ETF_Split_Tax_Model_KR.md` (pptx 함께) |
+
+## 04_종합_교과서·강의덱 (2026-11-29 제작)
+
+01~03 전체를 한 흐름으로 묶은 종합편. 교과서는 Claude Docs 원본([세금 효율적 투자 — 종합 교과서](https://claude.ai/artifact/EFUrv7mUp81BYehAbz2pgw))을 내보낸 사본이다.
+
+| 자료 | 쪽 | 무엇을 다루나 |
+|---|---:|---|
+| [`Tax_Efficient_Investing_Textbook_KR.pdf`](04_종합_교과서·강의덱/Tax_Efficient_Investing_Textbook_KR.pdf) | 29 | **종합 교과서** 13장 + 참고문헌 — 네 가지 결정, 과세이연, 한국 과세 지도, Huang 복제비용, 정교화, 김 교수·ALM 모델, Tax Timing, 세금 고객층, TDF, 전략, 분할 모형, Claude Code, 연습문제 8개 (docx 함께, 수식은 그림) |
+| [`Tax_Efficient_Investing_Synthesis_Deck.pdf`](04_종합_교과서·강의덱/Tax_Efficient_Investing_Synthesis_Deck.pdf) | 49 | **종합 강의덱**(report-navy-deck, 본문 20pt, Pretendard) — 여섯 부: 기초 · 계좌배치 이론 · 한국형 배치(ALM·상담 앱 화면) · 실현 시점 · 고객층·TDF · 전략·분할 모형 (pptx 함께) |
+
+`_build/`: 다시 만들 때 쓰는 스크립트(assets.py → build.js, KaTeX 수식 렌더러 eq_render.py, docx 수식 그림 변환 docx_eq_to_png.py). TeX 설치 없이 node_modules의 KaTeX와 Playwright 헤드리스 크롬으로 수식을 굽는다.
+
 ## 그 밖
 
 - `쇼릴_Huang자산배치_5분/` — 5분 쇼릴(원전은 이전판 강의노트 II)
@@ -32,3 +54,5 @@
 - 2026-11-28 최종본 zip(`Huang_Asset_Location_Korea_Final`)을 `02_…최종본/`으로 풀어 넣고 재정리. 덱 V판 PDF는 Pretendard로 다시 변환(받은 PDF는 Noto Sans CJK), 워크북은 pptx가 기존과 같아 기존 Pretendard PDF를 쓰고 중복 사본 삭제. 덱 · 강의노트 II판은 `_이전판/`으로.
 - 2026-11-28 다운로드에 따로 받은 `ALM_Model_Specification.pdf`는 `4_ALM_Model/docs/`의 것과 같은 파일(MD5 일치)이라 다운로드 사본만 삭제.
 - 2026-11-28 ALM 모델 강의덱(50장) · 워크북(11장)을 받아 `4_ALM_Model/lecture/`에 넣음(다운로드 `_1` 중복 사본 삭제). PDF는 Pretendard로 다시 변환(받은 PDF는 Noto Sans CJK).
+- 2026-11-29 세금효율 투자 3부작 15개 파일을 받아 `03_세금효율투자3부작_계좌배치·실현시점·세후전략/`에 넣음. 기존 파일과 같은 사본은 없었고, Tax Timing 강의노트 I판은 II판(용어 정비본)과 겹쳐 삭제. Tax Timing · 세후전략 덱 · 워크북 PDF는 Pretendard로 다시 변환(받은 PDF는 Noto Sans CJK, 쪽수 같음).
+- 2026-11-29 종합편 `04_종합_교과서·강의덱/` 신설 — 교과서(Claude Docs → docx·PDF)와 강의덱 49장.
