@@ -34,14 +34,14 @@
 
 ## 04_종합_교과서·강의덱 (2026-11-29 제작)
 
-01~03 전체를 한 흐름으로 묶은 종합편. 교과서는 Claude Docs 원본([세금 효율적 투자 — 종합 교과서](https://claude.ai/artifact/EFUrv7mUp81BYehAbz2pgw))을 내보낸 사본이다.
+01~03 전체를 한 흐름으로 묶은 종합편. 교과서는 Claude Docs 원본을 내보낸 사본이다.
 
 | 자료 | 쪽 | 무엇을 다루나 |
 |---|---:|---|
 | [`Tax_Efficient_Investing_Textbook_KR.pdf`](04_종합_교과서·강의덱/Tax_Efficient_Investing_Textbook_KR.pdf) | 29 | **종합 교과서** 13장 + 참고문헌 — 네 가지 결정, 과세이연, 한국 과세 지도, Huang 복제비용, 정교화, 김 교수·ALM 모델, Tax Timing, 세금 고객층, TDF, 전략, 분할 모형, Claude Code, 연습문제 8개 (docx 함께, 수식은 그림) |
 | [`Tax_Efficient_Investing_Synthesis_Deck.pdf`](04_종합_교과서·강의덱/Tax_Efficient_Investing_Synthesis_Deck.pdf) | 49 | **종합 강의덱**(report-navy-deck, 본문 20pt, Pretendard) — 여섯 부: 기초 · 계좌배치 이론 · 한국형 배치(ALM·상담 앱 화면) · 실현 시점 · 고객층·TDF · 전략·분할 모형 (pptx 함께) |
 
-`_build/`: 다시 만들 때 쓰는 스크립트(assets.py → build.js, KaTeX 수식 렌더러 eq_render.py, docx 수식 그림 변환 docx_eq_to_png.py). TeX 설치 없이 node_modules의 KaTeX와 Playwright 헤드리스 크롬으로 수식을 굽는다.
+`_build/`(다시 만들 때 쓰는 스크립트)는 공개 저장소에 올리지 않는다.
 
 ## 그 밖
 
