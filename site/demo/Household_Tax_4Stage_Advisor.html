@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가계 세후 운용 4단계 추천</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Noto+Serif+KR:wght@600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: 자산관리 상담 창구의 연말 점검 도구와 고객 보고서 (계좌 배치 추천 앱의 후속)
+   IDEA 상담사가 건네는 '올해의 운용 처방전' — 목표 비중, 계좌 배치, 다음 납입처, 12월 주문, 실행 시점이 한 장에
+   PICTURE 다섯 단계 띠 + 주식 비중 막대(지금·12월 후·1월 후, 목표선과 허용범위) + 선택지 비교
+   COLOUR white, ink #10131a, prussian #0b4f8a 주도, carmine #c1121f 세금·경고; night #0f1217
+   TYPE Literata·Noto Serif KR 600 제목 + Noto Sans KR 본문
+   LAYOUT 노트북: 입력 왼쪽, 결과 오른쪽, 아래 보고서 전폭 / 폰: 제목, 결과, 입력 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ecf2);--mut:light-dark(#525a68,#a5adbb);--rule:light-dark(#dde1e8,#2a303a);--soft:light-dark(#f3f6fa,#171c24);--blue:light-dark(#0b4f8a,#6aa8e0);--red:light-dark(#c1121f,#ff6b74);--c0:light-dark(#0b4f8a,#4f93d4);--c1:light-dark(#5b9bd5,#8cc0ee);--c2:light-dark(#a9cbe9,#c4ddf3);--c3:light-dark(#8a94a3,#6c7686);--band:light-dark(#e3eef9,#1b2a3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,"Noto Serif KR",serif;font-weight:600;letter-spacing:-.02em;line-height:1.12;margin:0}
+h1{font-size:clamp(28px,4vw,40px);text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:12px}
+h3{font-size:18px;margin:0 0 8px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-bottom:1px solid var(--rule)}
+.lede{color:var(--mut);margin:8px 0 0;max-width:68ch}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:28px;margin-top:22px}
+.panel{background:var(--soft);border:1px solid var(--rule);border-radius:10px;padding:18px}
+fieldset{border:0;border-top:1px solid var(--rule);margin:14px 0 0;padding:12px 0 0}
+fieldset:first-of-type{border-top:0;margin-top:0;padding-top:0}
+legend{font-family:Literata,"Noto Serif KR",serif;font-weight:600;font-size:17px;padding:0;margin-bottom:6px}
+button{font:inherit;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 45%,transparent);outline-offset:2px}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+input,select{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=number]{text-align:right;font-variant-numeric:tabular-nums}
+input[type=checkbox]{width:20px;min-height:20px;height:20px;margin:0;flex:none}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink);margin:10px 0 0}
+.row2.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:14px;color:var(--mut);font-weight:500}
+.hold input,.lots input,.lots select{min-height:40px;padding:6px 8px}
+.hold td,.lots td{padding:4px 3px}
+.lots td:first-child input{text-align:left}
+.lots td:first-child{width:38%}
+.lots select{min-width:78px}
+.scroll{overflow-x:auto}
+.unit{font-size:13px;color:var(--mut);margin-top:6px}
+.err{color:var(--red);font-weight:500;margin-top:10px;min-height:1px}
+.find{font-size:clamp(20px,2.4vw,26px);font-family:Literata,"Noto Serif KR",serif;font-weight:600;line-height:1.28;margin:0 0 14px}
+.big{color:var(--red);white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 20px;counter-reset:s}
+.st{border-top:4px solid var(--blue);background:var(--soft);border-radius:0 0 8px 8px;padding:10px 10px 12px}
+.st span{display:block;font-size:13px;color:var(--mut)}
+.st b{display:block;font-size:15px;line-height:1.35;margin-top:4px}
+.st.hot{border-top-color:var(--red)}
+.meter{position:relative;margin:6px 0 4px}
+.mrow{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;align-items:center;margin:8px 0}
+.mrow>span{font-size:14px;color:var(--mut)}
+.mtrack{position:relative;height:26px;background:var(--soft);border-radius:5px}
+.mtrack i{position:absolute;left:0;top:3px;bottom:3px;background:var(--c1);border-radius:4px;opacity:.92}
+.mtrack i.now{background:var(--c3)}
+.mtrack i.ok{background:var(--blue)}
+.mtrack em{position:absolute;top:0;line-height:26px;font-style:normal;font-size:14px;font-weight:700;padding-left:8px;white-space:nowrap}
+.mband{position:absolute;top:-4px;bottom:-4px;background:var(--band);border-radius:4px}
+.mline{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed var(--red)}
+.mlab{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-left:calc(6.5em + 10px)}
+.opts{display:grid;gap:8px;margin-top:16px}
+.opt{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;font-variant-numeric:tabular-nums}
+.opt.pick{border:2px solid var(--blue);background:color-mix(in srgb,var(--blue) 6%,transparent)}
+.opt.hd{border:0;padding:0 12px;font-size:13px;color:var(--mut)}
+.opt b{font-size:15px}.opt small{display:block;color:var(--mut);font-size:13px}
+.opt .v{text-align:right;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--blue);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.rep{border-top:6px solid var(--blue)}
+.rephead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:22px 0;border-top:1px solid var(--rule)}
+.sec.one{grid-template-columns:minmax(0,1fr)}
+.sec p{margin:0 0 10px;max-width:70ch}
+ol,ul{margin:0;padding-left:1.3em}
+li{margin-bottom:8px}
+.pos{color:var(--red);font-weight:700}
+.note{font-size:14px;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+button.calc{width:100%;min-height:52px;font-size:17px;font-weight:700;margin-top:16px}
+.empty{border:1px dashed var(--rule);border-radius:10px;padding:28px;color:var(--mut);display:grid;gap:10px;align-content:center;min-height:360px}
+.empty b{font-family:Literata,"Noto Serif KR",serif;font-size:22px;color:var(--ink);font-weight:600}
+.stale #res,.stale-rep{opacity:.45}
+.stalemsg{display:none;color:var(--red);font-weight:500;margin:0 0 10px}
+.stale .stalemsg{display:block}
+#res{animation:fi .35s ease-out}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+details summary{cursor:pointer;color:var(--blue);font-size:15px;margin-top:12px;min-height:32px}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}#res{animation:none}}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.sec{grid-template-columns:minmax(0,1fr)}.result{order:-1}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.opt{grid-template-columns:minmax(0,1fr)}.opt>span:first-child{margin-bottom:4px}.opt.hd{display:none}.opt .v::before{content:attr(data-l);float:left;color:var(--mut);font-size:12px;font-weight:400}.mrow{grid-template-columns:5em minmax(0,1fr)}.mlab{margin-left:calc(5em + 10px)}}
+@media print{.inputs,.acts,.toast{display:none!important}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1>가계 세후 운용 4단계 추천</h1>
+  <p class="lede">고객 정보를 넣으면 올해 목표 주식 비중, 계좌별 목표 배치, 다음 납입처, 12월 매도 계획, 매도 시점을 한 번에 추천합니다. 전략 QP → 배치 LP → 한계가치 Z → 거래 QP → 실현 시점 순서이며 2026년 세법 기준입니다.</p>
+  <div class="grid">
+    <section class="inputs panel" aria-label="고객 입력">
+      <fieldset><legend>고객</legend>
+        <div class="row2" style="margin-top:0">
+          <div style="grid-column:1/-1"><label for="cname">고객 이름</label><input id="cname" value="박정호 (예시 고객)"></div>
+          <div><label for="age">나이</label><input id="age" type="number" min="20" max="90" value="62"></div>
+          <div><label for="risk">위험 성향</label><select id="risk"><option value="-10">보수적</option><option value="0" selected>중립</option><option value="10">적극적</option></select></div>
+          <div><label for="tgtIn">목표 주식 % (선택)</label><input id="tgtIn" type="number" min="0" max="100" placeholder="자동"></div>
+        </div>
+      </fieldset>
+      <fieldset><legend>계좌별 보유 (만 원)</legend>
+        <div class="scroll"><table class="hold"><thead><tr><th>계좌</th><th>주식</th><th>채권·현금</th></tr></thead><tbody>
+          <tr><td>일반</td><td id="genStock" style="padding-right:10px">—</td><td><input id="gBd" type="number" min="0" step="100" value="1500" aria-label="일반 채권·현금"></td></tr>
+          <tr><td>ISA</td><td><input id="iSt" type="number" min="0" step="100" value="0" aria-label="ISA 주식"></td><td><input id="iBd" type="number" min="0" step="100" value="0" aria-label="ISA 채권"></td></tr>
+          <tr><td>연금저축</td><td><input id="pSt" type="number" min="0" step="100" value="0" aria-label="연금저축 주식"></td><td><input id="pBd" type="number" min="0" step="100" value="0" aria-label="연금저축 채권"></td></tr>
+          <tr><td>IRP</td><td><input id="rSt" type="number" min="0" step="100" value="0" aria-label="IRP 주식"></td><td><input id="rBd" type="number" min="0" step="100" value="0" aria-label="IRP 채권"></td></tr>
+        </tbody></table></div>
+        <div class="row2">
+          <div><label for="tdf">연금저축 TDF 금액</label><input id="tdf" type="number" min="0" step="100" value="8000"></div>
+          <div><label for="tdfS">TDF 안 주식 비중 %</label><input id="tdfS" type="number" min="0" max="100" value="45"></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="keepTdf" checked> TDF는 그대로 둔다</label>
+        <p class="unit">일반계좌 주식은 아래 취득분의 평가액 합계로 계산합니다.</p>
+      </fieldset>
+      <fieldset><legend>일반계좌 주식 취득분</legend>
+        <div class="scroll"><table class="lots" id="lotTbl"></table></div>
+        <p class="unit">평가액과 취득가는 만 원. 국내 상장주식(대주주 아님)은 매매차익이 비과세입니다.</p>
+      </fieldset>
+      <fieldset><legend>올해 세금과 운용정책</legend>
+        <div class="row2 two" style="margin-top:0">
+          <div><label for="g0">올해 실현한 해외주식 이익</label><input id="g0" type="number" step="10" value="180"></div>
+          <div><label for="gNext">내년 예정 실현이익</label><input id="gNext" type="number" step="10" value="0"></div>
+          <div><label for="band">목표 비중 해석</label><select id="band"><option value="0">정확히</option><option value="1">±1%p 허용</option><option value="2">±2%p 허용</option><option value="3">±3%p 허용</option></select></div>
+          <div><label for="wait">1월 매도까지 (개월)</label><input id="wait" type="number" min="0.5" max="3" step="0.5" value="1"></div>
+        </div>
+      </fieldset>
+      <details><summary>계산 가정 바꾸기</summary>
+        <div class="row2">
+          <div><label for="tau">연금 받을 때 세율</label><select id="tau"><option value="0.055">55~69세 5.5%</option><option value="0.044">70~79세 4.4%</option><option value="0.033">80세 이상·종신형 3.3%</option><option value="0.165">연 1,500만 원 초과 16.5%</option></select></div>
+          <div><label for="isa">ISA 유형</label><select id="isa"><option>일반형</option><option>서민형</option></select></div>
+          <div><label for="T">투자 기간 (년)</label><input id="T" type="number" min="1" max="40" value="10"></div>
+          <div><label for="vol">주식 연 변동성 %</label><input id="vol" type="number" step="1" value="18"></div>
+          <div><label for="rKR">국내주식 연 상승률 %</label><input id="rKR" type="number" step="0.5" value="6"></div>
+          <div><label for="rFX">해외주식 연 상승률 %</label><input id="rFX" type="number" step="0.5" value="7"></div>
+          <div><label for="rBD">채권 연 이자율 %</label><input id="rBD" type="number" step="0.5" value="4"></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="lowInc"> 총급여 5,500만 원 이하 (연금 세액공제 16.5%)</label>
+      </details>
+      <button class="pri calc" id="calc">4단계 추천 받기</button>
+      <p class="err" id="err" role="alert"></p>
+    </section>
+    <section class="result" id="result" aria-live="polite">
+      <div class="empty" id="empty"><b>고객 정보를 넣고 추천을 받으세요</b><span>나이와 위험 성향, 계좌별 보유, 일반계좌의 취득분, 올해 실현한 이익을 확인한 뒤 <strong>4단계 추천 받기</strong>를 누르면 단계별 추천과 고객 보고서가 만들어집니다.</span><span class="note">입력칸에는 예시 고객이 들어 있습니다.</span></div>
+      <p class="stalemsg">입력이 바뀌었습니다. 다시 계산하면 결과가 새로 나옵니다.</p>
+      <div id="res" hidden>
+        <p class="find" id="find"></p>
+        <div class="steps" id="steps"></div>
+        <h3>주식 비중은 이렇게 움직입니다</h3>
+        <div id="meter"></div>
+        <h3 style="margin-top:22px">매도 시점별 비교</h3>
+        <div class="opts" id="opts"></div>
+        <p class="note" id="optNote" style="margin-top:8px"></p>
+      </div>
+    </section>
+  </div>
+</div></header>
+<main class="band" id="repband" hidden><div class="wrap rep" id="report"></div></main>
+<div class="toast" id="toast"></div>
+<script>
+{
+// ===== 세법 상수 (2026년, 만 원) =====
+const TAX = { DIV: 0.154, FCGT: 0.22, FDED: 250, ISA_TAX: 0.099, ISA_ALLOW: { "일반형": 200, "서민형": 400 }, IRP_RISKY: 0.70 };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const n0 = v => Math.round(v).toLocaleString("ko-KR");
+const n1 = v => (Math.round(v * 10) / 10).toLocaleString("ko-KR");
+const pct = v => (Math.round(v * 1000) / 10).toFixed(1) + "%";
+const won = v => { const r = Math.round(v), a = Math.abs(r), e = Math.floor(a / 10000), m = a % 10000; return (r < 0 ? "−" : "") + (e ? e + "억 " + (m ? m.toLocaleString("ko-KR") + "만" : "") : m.toLocaleString("ko-KR") + "만") + " 원"; };
+const ACC = ["일반", "ISA", "연금저축", "IRP"];
+
+// ===== 단체법 (계좌 배치 추천 앱과 같은 엔진) =====
+function lpSolve(c, rows) {
+  const n = c.length, R = rows.map(r => r.b < 0 ? { a: r.a.map(v => -v), b: -r.b, t: r.t === "<=" ? ">=" : r.t === ">=" ? "<=" : "=" } : r);
+  const m = R.length; let ns = 0, na = 0;
+  R.forEach(r => { if (r.t !== "=") ns++; if (r.t !== "<=") na++; });
+  const N = n + ns + na, T = [], basis = [], art = new Array(N).fill(false);
+  let si = n, ai = n + ns;
+  R.forEach(r => {
+    const row = new Array(N + 1).fill(0); r.a.forEach((v, j) => row[j] = v); row[N] = r.b;
+    if (r.t === "<=") { row[si] = 1; basis.push(si++); }
+    else { if (r.t === ">=") row[si++] = -1; row[ai] = 1; art[ai] = true; basis.push(ai++); }
+    T.push(row);
+  });
+  const pivot = (r, e) => {
+    const p = T[r][e]; for (let j = 0; j <= N; j++) T[r][j] /= p;
+    for (let i = 0; i <= m; i++) if (i !== r) { const f = T[i][e]; if (f) for (let j = 0; j <= N; j++) T[i][j] -= f * T[r][j]; }
+    basis[r] = e;
+  };
+  const run = (obj, ok) => {
+    T[m] = obj;
+    for (let it = 0; it < 5000; it++) {
+      let e = -1; for (let j = 0; j < N; j++) if (ok[j] && T[m][j] < -1e-9) { e = j; break; }
+      if (e < 0) return;
+      let r = -1, best = Infinity;
+      for (let i = 0; i < m; i++) if (T[i][e] > 1e-9) { const q = T[i][N] / T[i][e]; if (q < best - 1e-12 || (Math.abs(q - best) <= 1e-12 && basis[i] < basis[r])) { best = q; r = i; } }
+      if (r < 0) throw new Error("unbounded");
+      pivot(r, e);
+    }
+    throw new Error("iteration limit");
+  };
+  if (na) {
+    const o = new Array(N + 1).fill(0); for (let j = 0; j < N; j++) if (art[j]) o[j] = 1;
+    for (let i = 0; i < m; i++) if (art[basis[i]]) for (let j = 0; j <= N; j++) o[j] -= T[i][j];
+    run(o, new Array(N).fill(true));
+    if (T[m][N] < -1e-6) throw new Error("infeasible");
+    for (let i = 0; i < m; i++) if (art[basis[i]]) { const j = T[i].findIndex((v, k) => k < N && !art[k] && Math.abs(v) > 1e-9); if (j >= 0) pivot(i, j); }
+  }
+  const o = new Array(N + 1).fill(0); c.forEach((v, j) => o[j] = -v);
+  for (let i = 0; i < m; i++) { const f = o[basis[i]]; if (f) for (let j = 0; j <= N; j++) o[j] -= f * T[i][j]; }
+  run(o, art.map(a => !a));
+  const x = new Array(n).fill(0); basis.forEach((b, i) => { if (b < n) x[b] = T[i][N]; });
+  return { x, value: T[m][N] };
+}
+
+// 1원당 T년 뒤 세후금액
+function unitCoef(kind, tau, a, T) {
+  const out = { net: 0, gfor: 0, gisa: 0 };
+  if (kind === "taxable") {
+    let V = 1, basis = 1;
+    for (let t = 0; t < T; t++) { const d = V * a.d; V *= 1 + a.g; const af = d * (1 - TAX.DIV); V += af; basis += af; }
+    const gain = V - basis;
+    if (a.type === "kr_equity") out.net = V; else if (a.type === "kr_listed") out.net = V - TAX.DIV * gain; else { out.net = V; out.gfor = gain; }
+  } else if (kind === "isa") { const V = (1 + a.g + a.d) ** T; out.net = V; out.gisa = V - 1; }
+  else { const V = (1 + a.g + a.d) ** T; out.net = V * (1 - tau); }
+  return out;
+}
+
+// ===== 1단계: 배치 LP (TDF는 내부 주식 비중으로 목표에 합산) =====
+function placement(P, stockTarget, bal) {
+  const kinds = ["taxable", "isa", "pension", "pension"];
+  const pairs = [];
+  ACC.forEach((acc, i) => P.prod.forEach((p, k) => { if (p.only ? p.only.includes(acc) : true) pairs.push([i, k]); }));
+  const coef = pairs.map(([i, k]) => unitCoef(kinds[i], P.tau, P.prod[k], P.T));
+  const n = pairs.length, nv = n + 2, rows = [];
+  const c = new Array(nv).fill(0); coef.forEach((q, j) => c[j] = q.net); c[n] = -1; c[n + 1] = -1;
+  ACC.forEach((acc, i) => { const a = new Array(nv).fill(0); pairs.forEach(([ii], j) => { if (ii === i) a[j] = 1; }); rows.push({ a, b: bal[i], t: "=" }); });
+  { const a = new Array(nv).fill(0); pairs.forEach(([, k], j) => a[j] = P.prod[k].s); rows.push({ a, b: stockTarget, t: "=" }); }
+  if (P.keepTdf) { const a = new Array(nv).fill(0); pairs.forEach(([i, k], j) => { if (P.prod[k].tdf) a[j] = 1; }); rows.push({ a, b: P.tdf, t: "=" }); }
+  { const a = new Array(nv).fill(0); pairs.forEach(([i, k], j) => { if (i === 3) a[j] = P.prod[k].s; }); rows.push({ a, b: TAX.IRP_RISKY * bal[3], t: "<=" }); }
+  let a = new Array(nv).fill(0); coef.forEach((q, j) => a[j] = TAX.FCGT * q.gfor); a[n] = -1; rows.push({ a, b: TAX.FCGT * TAX.FDED, t: "<=" });
+  a = new Array(nv).fill(0); coef.forEach((q, j) => a[j] = TAX.ISA_TAX * q.gisa); a[n + 1] = -1; rows.push({ a, b: TAX.ISA_TAX * TAX.ISA_ALLOW[P.isaType], t: "<=" });
+  const r = lpSolve(c, rows);
+  const tab = ACC.map(() => P.prod.map(() => 0));
+  pairs.forEach(([i, k], j) => tab[i][k] = Math.max(0, r.x[j]));
+  return { value: r.value, tab };
+}
+
+// ===== 3·4단계: 취득분 매도 계획 =====
+// 순서: 국내주식(비과세) → 해외주식 이익 비율이 낮은 순(손실 먼저)
+function orderLots(lots) {
+  return lots.filter(l => l.v > 0).map(l => ({ ...l, r: l.dom ? -9 : 1 - l.c / l.v })).sort((a, b) => a.r - b.r);
+}
+function sellPlan(lots, amount) {            // 금액만큼 순서대로 판다 → 판 내역, 해외 실현이익
+  let left = amount, gain = 0; const out = [];
+  for (const l of lots) {
+    if (left <= 1e-9) break;
+    const q = Math.min(l.v, left); left -= q;
+    const g = l.dom ? 0 : q * (1 - l.c / l.v); gain += g;
+    out.push({ name: l.name, dom: l.dom, q, g, rest: l.v - q });
+  }
+  return { out, gain, short: left };
+}
+const taxOn = (base, add) => TAX.FCGT * (Math.max(0, base + add - TAX.FDED) - Math.max(0, base - TAX.FDED));
+function freeAmount(lots, base, cap) {        // 추가 세금 없이 팔 수 있는 최대 금액
+  let room = TAX.FDED - base, amt = 0;
+  for (const l of lots) {
+    if (amt >= cap - 1e-9) break;
+    const want = cap - amt;
+    if (l.dom || l.r <= 0) { const q = Math.min(l.v, want); amt += q; if (!l.dom) room -= q * l.r; continue; }
+    if (room <= 1e-9) break;
+    const q = Math.min(l.v, want, room / l.r); amt += q; room -= q * l.r;
+    if (q < Math.min(l.v, want) - 1e-9) break;
+  }
+  return amt;
+}
+function restLots(lots, sold) {                 // 판 뒤 남은 취득분
+  const m = {}; sold.out.forEach(o => m[o.name] = (m[o.name] || 0) + o.q);
+  return lots.map(l => { const q = m[l.name] || 0; if (!q) return l; const v = l.v - q; return { ...l, v, c: l.c * v / l.v }; }).filter(l => l.v > 1e-6);
+}
+
+// ===== 입력 =====
+const LOT0 = [["미국 대형주 ETF 1차", "us", 300, 150], ["미국 대형주 ETF 2차", "us", 200, 60], ["", "us", 0, 0], ["", "kr", 0, 0]];
+$("lotTbl").innerHTML = "<thead><tr><th>이름</th><th>종류</th><th>평가액</th><th>취득가</th></tr></thead><tbody>" + LOT0.map((l, i) =>
+  `<tr><td><input id="ln${i}" value="${esc(l[0])}" aria-label="취득분 ${i + 1} 이름" placeholder="취득분 ${i + 1}"></td><td><select id="lt${i}" aria-label="취득분 ${i + 1} 종류"><option value="us"${l[1] === "us" ? " selected" : ""}>해외</option><option value="kr"${l[1] === "kr" ? " selected" : ""}>국내</option></select></td><td><input id="lv${i}" type="number" min="0" step="10" value="${l[2]}" aria-label="취득분 ${i + 1} 평가액"></td><td><input id="lc${i}" type="number" min="0" step="10" value="${l[3]}" aria-label="취득분 ${i + 1} 취득가"></td></tr>`).join("") + "</tbody>";
+const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+const pos = id => Math.max(0, num(id));
+function readInputs() {
+  const lots = LOT0.map((_, i) => ({ name: $(`ln${i}`).value.trim() || `취득분 ${i + 1}`, dom: $(`lt${i}`).value === "kr", v: pos(`lv${i}`), c: pos(`lc${i}`) })).filter(l => l.v > 0);
+  const genSt = lots.reduce((p, l) => p + l.v, 0);
+  $("genStock").textContent = n0(genSt);
+  const tdf = pos("tdf"), s = Math.min(1, pos("tdfS") / 100);
+  const hold = { gSt: genSt, gBd: pos("gBd"), iSt: pos("iSt"), iBd: pos("iBd"), pSt: pos("pSt"), pBd: pos("pBd"), rSt: pos("rSt"), rBd: pos("rBd"), tdf };
+  const bal = [hold.gSt + hold.gBd, hold.iSt + hold.iBd, hold.pSt + hold.pBd + tdf, hold.rSt + hold.rBd];
+  const W = bal.reduce((p, v) => p + v, 0);
+  const r = { kr: num("rKR") / 100, fx: num("rFX") / 100, bd: num("rBD") / 100 };
+  const prod = [
+    { name: "TDF", s, g: s * r.fx, d: (1 - s) * r.bd, type: "kr_listed", tdf: true, only: ["연금저축"] },
+    { name: "국내주식 ETF", s: 1, g: r.kr, d: 0, type: "kr_equity" },
+    { name: "해외주식 ETF(국내상장)", s: 1, g: r.fx, d: 0, type: "kr_listed" },
+    { name: "해외상장 주식·ETF", s: 1, g: r.fx, d: 0, type: "foreign", only: ["일반"] },
+    { name: "채권 ETF·현금", s: 0, g: 0, d: r.bd, type: "kr_listed" },
+  ];
+  const age = Math.round(num("age")), adj = parseFloat($("risk").value), tIn = $("tgtIn").value.trim();
+  return { name: $("cname").value.trim() || "고객", age, adj, tIn: tIn === "" ? null : Math.min(100, Math.max(0, parseFloat(tIn))), lots, hold, bal, W, s,
+    P: { prod, tau: parseFloat($("tau").value), T: Math.min(40, Math.max(1, Math.round(num("T")) || 10)), isaType: $("isa").value, keepTdf: $("keepTdf").checked, tdf },
+    g0: num("g0"), gNext: num("gNext"), band: parseFloat($("band").value) / 100, wait: Math.max(0.5, num("wait") || 1), vol: pos("vol") / 100, credit: $("lowInc").checked ? 0.165 : 0.132 };
+}
+
+// ===== 계산 =====
+function compute(I) {
+  const { W, hold, P, lots, s } = I;
+  if (W <= 0) throw new Error("보유 금액을 입력해 주세요.");
+  // 0단계
+  const ruleT = Math.min(0.8, Math.max(0.2, (100 - I.age + I.adj) / 100));
+  const t = I.tIn != null ? I.tIn / 100 : ruleT, stockT = W * t;
+  // 지금
+  const freeSt = hold.iSt + hold.pSt + hold.rSt;      // 세금 없이 바꿀 수 있는 주식
+  const sNow = hold.tdf * s + freeSt + hold.gSt;
+  // 1단계
+  let L; try { L = placement(P, stockT, I.bal); }
+  catch (e) { throw new Error(/infeasible/.test(e.message) ? (P.keepTdf && hold.tdf * s > stockT ? "TDF 안의 주식만으로 목표 비중을 넘습니다. ‘TDF는 그대로 둔다’를 끄거나 목표 비중을 높여 주세요." : "조건을 모두 지킬 수 없습니다. IRP는 위험자산이 잔액의 70% 이내여야 합니다.") : e.message); }
+  // 2단계: 일반계좌 여력 100을 각 계좌로 옮겨 다시 푼다 (일반이 부족하면 새로 100을 넣는다)
+  const Z = [];
+  [1, 2, 3].forEach(i => {
+    const d = 100;
+    try {
+      let v1, v0;
+      if (I.bal[0] >= d) { const b2 = [...I.bal]; b2[0] -= d; b2[i] += d; v1 = placement(P, stockT, b2).value; v0 = L.value; }
+      else { const b2 = [...I.bal]; b2[i] += d; v1 = placement(P, stockT + d * t, b2).value; const b3 = [...I.bal]; b3[0] += d; v0 = placement(P, stockT + d * t, b3).value; }
+      Z.push({ acc: ACC[i], d: (v1 - v0) / d });
+    } catch (e) { Z.push({ acc: ACC[i], d: null }); }
+  });
+  Z.forEach(z => z.Z = z.d == null ? null : 1 + z.d);
+  const zs = Z.filter(z => z.Z != null).sort((a, b) => b.Z - a.Z);
+  // 3단계: 주식 총량 조정
+  const R = sNow - stockT;
+  const ord = orderLots(lots);
+  let tf = 0, Rt = 0, buy = 0;
+  if (R > 0.5) { tf = Math.min(R, freeSt); Rt = R - tf; } else if (R < -0.5) buy = -R;
+  if (Rt > hold.gSt + 1e-6) Rt = hold.gSt;
+  // 4단계: 선택지
+  const vol1 = m => I.vol * Math.sqrt(m / 12);
+  let opts = null, pick = null, plan = null;
+  if (Rt > 0.5) {
+    const fNow = freeAmount(ord, I.g0, Rt);
+    const A = sellPlan(ord, Rt), taxA = taxOn(I.g0, A.gain);
+    const mk = nowAmt => {
+      const now = sellPlan(ord, nowAmt), rest = restLots(ord, now), later = sellPlan(orderLots(rest), Rt - nowAmt);
+      return { nowAmt, now, later, taxNow: taxOn(I.g0, now.gain), taxNext: taxOn(I.gNext, later.gain), useNext: Math.min(Math.max(0, TAX.FDED - I.gNext), later.gain), excess: Rt - nowAmt };
+    };
+    const oA = { key: "A", name: "12월에 모두 매도", ...mk(Rt) };
+    const oB = { key: "B", name: fNow > 0.5 && fNow < Rt - 0.5 ? `12월 ${n0(fNow)} + 1월 ${n0(Rt - fNow)}` : "12월·1월 분할", ...mk(Math.min(fNow, Rt)) };
+    const oC = { key: "C", name: "1월에 모두 매도", ...mk(0) };
+    opts = [oA, oB, oC].map(o => ({ ...o, sigma: o.excess * vol1(I.wait) }));
+    const upper = (t + I.band) * W, minNow = Math.max(0, sNow - tf - upper);
+    let nowAmt;
+    if (I.band <= 0) nowAmt = fNow >= Rt - 0.5 ? Rt : Rt;
+    else nowAmt = Math.min(Rt, Math.max(minNow, fNow));
+    plan = mk(nowAmt); plan.sigma = plan.excess * vol1(I.wait); plan.minNow = minNow; plan.fNow = fNow;
+    pick = nowAmt >= Rt - 0.5 ? "A" : nowAmt <= 0.5 ? "C" : Math.abs(nowAmt - fNow) < 0.5 ? "B" : "P";
+    plan.name = pick === "A" ? "12월에 모두 매도" : pick === "C" ? "1월에 모두 매도" : `12월 ${n0(nowAmt)} + 1월 ${n0(Rt - nowAmt)}`;
+  }
+  // 공제 활용·손실 상계 제안
+  let harvest = null;
+  if (Rt >= 0) {
+    const soldNow = plan ? plan.now : { out: [], gain: 0 };
+    const rest = orderLots(restLots(ord, soldNow)), used = I.g0 + soldNow.gain;
+    if (used < TAX.FDED - 1) {
+      const gl = rest.filter(l => !l.dom && l.r > 0).sort((a, b) => b.r - a.r);
+      let room = TAX.FDED - used, amt = 0, g = 0;
+      for (const l of gl) { if (room <= 1e-9) break; const q = Math.min(l.v, room / l.r); amt += q; g += q * l.r; room -= q * l.r; }
+      if (amt > 0.5) harvest = { type: "step", amt, g };
+    } else {
+      const loss = rest.filter(l => !l.dom && l.r < 0);
+      const lg = loss.reduce((p, l) => p + l.v * -l.r, 0);
+      const Tx = x => TAX.FCGT * Math.max(0, x - TAX.FDED);
+      if (lg > 0.5) harvest = { type: "loss", amt: loss.reduce((p, l) => p + l.v, 0), g: lg, save: Tx(used) - Tx(used - lg) };
+    }
+  }
+  const after = plan ? sNow - tf - plan.nowAmt : sNow - tf + buy;
+  return { ruleT, t, stockT, sNow, freeSt, L, Z, zs, R, tf, Rt, buy, opts, pick, plan, harvest, after, ord };
+}
+
+// ===== 그리기 =====
+function stepCards(I, X) {
+  const g = X.L.tab[0], genTxt = I.P.prod.map((p, k) => [p, g[k]]).filter(([, v]) => v > 0.5).map(([p, v]) => `${p.name.replace("(국내상장)", "")} ${n0(v)}`).join(" · ") || "없음";
+  const z = X.zs[0];
+  const s3 = X.R > 0.5 ? `주식 ${n0(X.R)} 줄이기` + (X.tf > 0.5 ? ` (세금 없는 계좌 ${n0(X.tf)})` : "") : X.R < -0.5 ? `주식 ${n0(-X.R)} 늘리기` : "조정 없음";
+  const s4 = X.plan ? `${X.plan.name}<br>${X.plan.taxNow > 0.05 ? `올해 세금 ${n1(X.plan.taxNow)}만 원` : "올해 추가 세금 없음"}` : X.R < -0.5 ? "매수는 바로 실행" : X.R > 0.5 ? "세금 없이 바로 실행" : "실행할 거래 없음";
+  return [["0단계 · 목표 비중", `주식 ${pct(X.t)}<br>${n0(X.stockT)}만 원`], ["1단계 · 일반계좌 배치", genTxt], ["2단계 · 다음 납입처", z ? `${z.acc} (Z ${z.Z.toFixed(3)})` : "계산 불가"], ["3단계 · 12월 거래", s3], ["4단계 · 실행 시점", s4]]
+    .map(([a, b], i) => `<div class="st${i === 4 && X.plan && X.plan.taxNow > 0.05 ? " hot" : ""}"><span>${a}</span><b>${b}</b></div>`).join("");
+}
+function meterHTML(I, X) {
+  const W = I.W, rows = [["지금", X.sNow / W, "now"]];
+  if (X.plan) { rows.push(["12월 실행 후", X.after / W, X.plan.excess > 0.5 ? "" : "ok"]); if (X.plan.excess > 0.5) rows.push(["1월 실행 후", (X.after - X.plan.excess) / W, "ok"]); }
+  else if (Math.abs(X.R) > 0.5) rows.push(["조정 후", X.after / W, "ok"]);
+  const vals = rows.map(r => r[1]).concat([X.t - I.band, X.t + I.band]);
+  const lo = Math.max(0, Math.floor((Math.min(...vals) - 0.04) * 50) / 50), hi = Math.min(1, Math.ceil((Math.max(...vals) + 0.05) * 50) / 50);
+  const P = v => ((v - lo) / (hi - lo) * 100).toFixed(2) + "%";
+  const band = I.band > 0 ? `<div class="mband" style="left:${P(X.t - I.band)};width:calc(${P(X.t + I.band)} - ${P(X.t - I.band)})"></div>` : "";
+  return rows.map(([lab, v, cls]) => `<div class="mrow"><span>${lab}</span><div class="mtrack">${band}<i class="${cls}" style="width:${P(v)}"></i><div class="mline" style="left:${P(X.t)}"></div><em style="left:${P(v)}">${pct(v)}</em></div></div>`).join("") +
+    `<div class="mlab"><span>${pct(lo)}</span><span style="color:var(--red)">점선: 목표 ${pct(X.t)}${I.band > 0 ? ` · 띠: 허용 ±${(I.band * 100).toFixed(0)}%p` : ""}</span><span>${pct(hi)}</span></div>`;
+}
+function optsHTML(I, X) {
+  if (!X.opts) return "";
+  const hd = `<div class="opt hd"><span>선택</span><span class="v">올해 추가 세금</span><span class="v">내년 공제 사용</span><span class="v">초과 노출 (${n1(I.wait)}개월 σ)</span></div>`;
+  const pickKey = X.pick === "P" ? null : X.pick;
+  const rows = X.opts.map(o => `<div class="opt${o.key === pickKey ? " pick" : ""}"><span><b>${esc(o.name)}</b>${o.key === pickKey ? '<span class="tag">추천</span>' : ""}<small>${o.key === "A" ? "목표를 바로 맞춘다" : o.key === "B" ? "올해 공제 안에서만 판다" : "올해 공제는 남긴다"}</small></span>
+    <span class="v" data-l="올해 세금">${o.taxNow > 0.05 ? `<b class="pos">${n1(o.taxNow)}만</b>` : "0원"}</span><span class="v" data-l="내년 공제">${o.useNext > 0.5 ? n0(o.useNext) + "만" : "—"}</span><span class="v" data-l="초과 노출">${o.excess > 0.5 ? `${n0(o.excess)}만 (σ ${n1(o.sigma)}만)` : "없음"}</span></div>`).join("");
+  const extra = X.pick === "P" ? `<div class="opt pick"><span><b>${esc(X.plan.name)}</b><span class="tag">추천</span><small>허용범위 상단까지는 올해 판다</small></span><span class="v" data-l="올해 세금">${X.plan.taxNow > 0.05 ? `<b class="pos">${n1(X.plan.taxNow)}만</b>` : "0원"}</span><span class="v" data-l="내년 공제">${X.plan.useNext > 0.5 ? n0(X.plan.useNext) + "만" : "—"}</span><span class="v" data-l="초과 노출">${n0(X.plan.excess)}만 (σ ${n1(X.plan.sigma)}만)</span></div>` : "";
+  return hd + rows + extra;
+}
+function render(I, X) {
+  const p = X.plan;
+  $("find").innerHTML = X.R > 0.5
+    ? (p ? `주식을 <span class="big">${n0(X.R)}만 원</span> 줄여 ${pct(X.t)}에 맞추고, 일반계좌 매도는 <b>${esc(p.name)}</b> 방식을 추천합니다` : `주식 ${n0(X.R)}만 원을 세금 없는 계좌 안에서 채권으로 바꾸면 ${pct(X.t)}가 됩니다`)
+    : X.R < -0.5 ? `주식이 목표보다 ${n0(-X.R)}만 원 적습니다. 세금 없는 계좌의 채권부터 주식으로 바꿉니다` : `지금 주식 비중이 목표 ${pct(X.t)}와 같습니다`;
+  $("steps").innerHTML = stepCards(I, X);
+  $("meter").innerHTML = meterHTML(I, X);
+  $("opts").innerHTML = X.opts ? optsHTML(I, X) : `<p class="note">일반계좌에서 팔아야 할 금액이 없어 시점을 고를 필요가 없습니다.</p>`;
+  $("optNote").textContent = X.opts ? `σ는 주식 연 변동성 ${n0(I.vol * 100)}%로 계산한 초과 노출 손익의 표준편차입니다. 1월 매도는 내년 공제를 쓰고, 세금도 1년 늦게 냅니다.` : "";
+  $("report").innerHTML = reportHTML(I, X); bindReport(I, X);
+}
+
+function reportHTML(I, X) {
+  const today = new Date().toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" });
+  const P = I.P, p = X.plan;
+  const curTab = ACC.map(() => P.prod.map(() => 0));
+  I.lots.forEach(l => curTab[0][l.dom ? 1 : 3] += l.v); curTab[0][4] = I.hold.gBd;
+  curTab[1][2] = I.hold.iSt; curTab[1][4] = I.hold.iBd; curTab[2][0] = I.hold.tdf; curTab[2][2] = I.hold.pSt; curTab[2][4] = I.hold.pBd; curTab[3][2] = I.hold.rSt; curTab[3][4] = I.hold.rBd;
+  const rows = []; ACC.forEach((a, i) => P.prod.forEach((s, k) => { const o = X.L.tab[i][k], c = curTab[i][k]; if (o > 0.5 || c > 0.5) rows.push(`<tr><td>${a}</td><td style="text-align:left">${esc(s.name)}</td><td>${n0(c)}</td><td><b>${n0(o)}</b></td><td>${Math.abs(o - c) < 0.5 ? "—" : (o > c ? "+" : "−") + n0(Math.abs(o - c))}</td></tr>`); }));
+  const zr = X.Z.map(z => `<tr><td>${z.acc}</td><td>${z.d == null ? "—" : (z.d * 100).toFixed(2) + "만"}</td><td><b>${z.Z == null ? "—" : z.Z.toFixed(3)}</b></td></tr>`).join("");
+  const sells = [];
+  if (X.tf > 0.5) { let left = X.tf; [["ISA", I.hold.iSt], ["연금저축", I.hold.pSt], ["IRP", I.hold.rSt]].forEach(([a, v]) => { const q = Math.min(v, left); if (q > 0.5) { sells.push(`<tr><td>${a}</td><td style="text-align:left">주식 → 채권 교체</td><td>${n0(q)}</td><td>—</td><td>0</td><td>12월</td></tr>`); left -= q; } }); }
+  if (p) { p.now.out.forEach(o => sells.push(`<tr><td>일반</td><td style="text-align:left">${esc(o.name)}${o.dom ? " (국내)" : ""}</td><td>${n0(o.q)}</td><td>${n0(o.g)}</td><td>—</td><td>12월</td></tr>`));
+    p.later.out.forEach(o => sells.push(`<tr><td>일반</td><td style="text-align:left">${esc(o.name)}${o.dom ? " (국내)" : ""}</td><td>${n0(o.q)}</td><td>${n0(o.g)}</td><td>—</td><td>1월</td></tr>`)); }
+  if (X.buy > 0.5) sells.push(`<tr><td colspan="6" style="text-align:left">주식 ${n0(X.buy)}만 원 매수: ISA·연금저축·IRP의 채권부터 주식으로 바꾸고, 부족하면 일반계좌 현금으로 산다.</td></tr>`);
+  const taxLine = p ? `올해 추가 양도소득세는 <b class="pos">${n1(p.taxNow)}만 원</b>${p.later.out.length ? `, 1월 매도분은 내년 공제 ${n0(p.useNext)}만 원을 쓰며 내년 예상 세금은 ${n1(p.taxNext)}만 원입니다` : ""}.` : "추가 세금은 없습니다.";
+  const why4 = !p ? "" : I.band <= 0
+    ? (p.excess > 0.5 ? "" : `목표를 정확히 지키는 정책이므로 기다리는 선택은 오늘의 위험 한도를 넘습니다. 12월에 모두 팔면 세금 ${n1(p.taxNow)}만 원을 내고 비중은 바로 ${pct(X.t)}가 됩니다.` + (X.opts[2].sigma > 0.5 ? ` 기다리면 세금 ${n1(X.opts[0].taxNow)}만 원 대신 ${n1(I.wait)}개월 동안 표준편차 ${n1(X.opts[2].sigma)}만 원의 초과 노출을 집니다.` : ""))
+    : `허용범위 ±${(I.band * 100).toFixed(0)}%p 안에서는 일부 조정을 내년으로 미룰 수 있습니다. 허용범위 상단을 지키려면 올해 최소 ${n0(p.minNow)}만 원을, 추가 세금 없이는 ${n0(p.fNow)}만 원까지 팔 수 있으므로 12월 ${n0(p.nowAmt)}만 원을 추천합니다.`;
+  const hv = !X.harvest ? "" : X.harvest.type === "step"
+    ? `<li><b>공제 활용 매도</b>: 올해 공제가 남습니다. 이익 난 취득분 약 ${n0(X.harvest.amt)}만 원을 팔고 같은 날 다시 사면 이익 ${n0(X.harvest.g)}만 원을 세금 없이 실현해 취득가를 높여 둘 수 있습니다. 다시 사는 사이 가격 변화와 거래비용을 확인합니다.</li>`
+    : `<li><b>손실 상계 매도</b>: 손실 난 취득분 ${n0(X.harvest.amt)}만 원(손실 ${n0(X.harvest.g)}만 원)을 올해 팔면 세금을 약 ${n1(X.harvest.save)}만 원 줄일 수 있습니다.</li>`;
+  return `<div class="rephead"><div><h2>올해의 운용 추천 보고서</h2><p class="note" style="margin:0">${esc(I.name)} 님 · ${today} 작성 · 금액 단위 만 원</p></div>
+    <div class="acts"><button class="pri" id="dl">보고서 내려받기 (HTML)</button><button id="cp">요약 복사</button></div></div>
+  <div class="sec"><div><h3>결론</h3><p>총자산 ${won(I.W)} 가운데 올해 목표 주식은 <b>${n0(X.stockT)}만 원(${pct(X.t)})</b>이고, 지금 주식은 ${n0(X.sNow)}만 원(${pct(X.sNow / I.W)})입니다.
+    ${X.R > 0.5 ? `주식 ${n0(X.R)}만 원을 줄입니다. ${X.tf > 0.5 ? `이 가운데 ${n0(X.tf)}만 원은 세금 없는 계좌 안에서 채권으로 바꾸고, ` : ""}${p ? `일반계좌에서 ${n0(X.Rt)}만 원을 <b>${esc(p.name)}</b> 방식으로 팝니다. ${taxLine}` : "일반계좌는 팔 필요가 없습니다."}` : X.R < -0.5 ? `주식 ${n0(-X.R)}만 원을 늘립니다. 매수에는 세금이 없으므로 바로 실행합니다.` : "올해는 비중 조정이 필요 없습니다."}</p>
+    <p>다음 납입금은 <b>${X.zs[0] ? X.zs[0].acc : "—"}</b>에 먼저 넣는 것이 유리합니다${X.zs[0] ? ` (Z ${X.zs[0].Z.toFixed(3)})` : ""}. 연금저축·IRP에 새로 넣는 돈은 여기에 세액공제 ${(I.credit * 100).toFixed(1)}%가 더해집니다.</p></div>
+    <div><h3>가정</h3><ul class="note"><li>목표 비중: ${I.tIn != null ? `직접 입력 ${pct(X.t)}` : `나이별 위험예산 규칙 100 − 나이 ${I.adj ? (I.adj > 0 ? "+" : "−") + Math.abs(I.adj) + "%p (성향)" : ""} = ${pct(X.ruleT)} (20~80% 범위)`}</li><li>배치 계산: 투자 기간 ${P.T}년, 연금 받을 때 세율 ${(P.tau * 100).toFixed(1)}%, ISA ${P.isaType}, TDF ${P.keepTdf ? "유지" : "교체 허용"}</li><li>해외주식 양도소득세: 연 250만 원 공제 후 22%, 결제일 기준으로 연도 구분</li><li>초과 노출 위험: 주식 연 변동성 ${n0(I.vol * 100)}%, 1월 매도까지 ${n1(I.wait)}개월</li></ul></div></div>
+  <div class="sec"><div><h3>0단계 · 올해 목표 비중</h3><p>0단계 전략 QP의 목표를 나이별 위험예산으로 정합니다. 같은 입력으로 정적 QP를 해마다 풀면 같은 비중이 나오므로, 은퇴가 가까워질수록 주식을 줄이는 경로는 나이를 입력으로 넣어 만듭니다.</p>
+    <table><tbody><tr><td>총자산</td><td>${n0(I.W)}</td></tr><tr><td>목표 주식 비중</td><td><b>${pct(X.t)}</b></td></tr><tr><td>목표 주식액</td><td><b>${n0(X.stockT)}</b></td></tr><tr><td>지금 주식 (TDF 안 ${n0(I.hold.tdf * I.s)} 포함)</td><td>${n0(X.sNow)}</td></tr></tbody></table></div>
+    <div><h3>2단계 · 다음 납입처 (Z)</h3><div class="scroll"><table><thead><tr><th>계좌</th><th>100만 원 옮길 때 증가</th><th>Z (일반=1)</th></tr></thead><tbody>${zr}</tbody></table></div>
+    <p class="note" style="margin-top:8px">일반계좌의 투자 여력 100만 원을 그 계좌로 옮겨 배치 LP를 다시 풀었을 때 ${P.T}년 뒤 세후 가치가 늘어나는 금액입니다. Z는 신규 납입처를 정할 때만 쓰고, 이미 일반계좌에 있는 자산을 팔아 옮기는 판단에는 쓰지 않습니다.</p></div></div>
+  <div class="sec one"><div><h3>1단계 · 계좌별 목표 배치</h3><div class="scroll"><table><thead><tr><th>계좌</th><th style="text-align:left">상품</th><th>지금</th><th>목표</th><th>차이</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>
+    <p class="note" style="margin-top:8px">목표 주식액을 지키면서 ${P.T}년 뒤 세후 가치가 가장 큰 배치입니다(${won(X.L.value)}). TDF는 내부 주식 비중으로 목표에 합산합니다. 일반계좌에서 상품을 바꾸려면 매도 세금이 생기므로, 세금 없는 계좌의 교체와 신규 납입으로 먼저 맞추고 일반계좌는 아래 3·4단계에서 정한 만큼만 움직입니다.</p></div></div>
+  <div class="sec one"><div><h3>3단계 · 12월 주문표</h3><div class="scroll"><table><thead><tr><th>계좌</th><th style="text-align:left">무엇을</th><th>매도액</th><th>실현이익</th><th>세금</th><th>시점</th></tr></thead><tbody>${sells.join("") || `<tr><td colspan="6" style="text-align:left">거래할 것이 없습니다.</td></tr>`}</tbody></table></div>
+    <p class="note" style="margin-top:8px">매도 순서는 세금 없는 계좌 → 일반계좌의 국내주식 → 해외주식 가운데 이익 비율이 낮은 취득분(손실 먼저)입니다. 이 순서가 공제 250만 원을 넘는 과세표준을 가장 작게 만듭니다.</p></div></div>
+  <div class="sec"><div><h3>4단계 · 실행 시점</h3><p>${why4 || "일반계좌에서 팔 금액이 없어 시점을 고를 필요가 없습니다."}</p>${p ? `<p>${taxLine}</p>` : ""}<ul>${hv}</ul></div>
+    <div><h3>12월 점검표</h3><ol><li>해외주식은 결제일 기준으로 연도가 나뉩니다. 증권사가 공지하는 ‘올해 결제 마지막 매도일’ 전에 주문합니다.</li><li>세금 없는 계좌(ISA·연금저축·IRP)의 교체를 먼저 하고 일반계좌는 마지막에 합니다.</li><li>올해 실현이익 ${n0(I.g0)}만 원과 이번 매도분을 합쳐 다음 해 5월에 신고·납부합니다.</li>${p && p.later.out.length ? `<li>1월에 남은 ${n0(p.excess)}만 원을 매도하고, 내년 공제 사용액을 기록합니다.</li>` : ""}<li>1월에는 나이를 반영해 0단계 목표를 다시 계산합니다.</li></ol></div></div>
+  <div class="sec one"><div><h3>유의사항</h3><ul class="note"><li>기대 수익 경로와 단순 위험 가정으로 계산한 참고 자료이며 투자 자문이나 세무 자문이 아닙니다.</li><li>목표 비중은 단순 규칙이며 연금소득·지출·다른 자산을 반영하지 않습니다. 필요하면 직접 입력합니다.</li><li>국내 상장주식은 대주주가 아닌 경우의 비과세를 가정했습니다. 2026년 한시 특례(국내 복귀 계좌 등), 종합과세, 건강보험료는 반영하지 않았습니다.</li><li>세법은 2026년 기준이며 바뀔 수 있습니다.</li></ul></div></div>`;
+}
+function summaryText(I, X) {
+  const p = X.plan, L = [`올해의 운용 추천 — ${I.name} 님`, `목표 주식 ${pct(X.t)} (${n0(X.stockT)}만 원), 지금 ${pct(X.sNow / I.W)} (${n0(X.sNow)}만 원)`];
+  if (X.R > 0.5) L.push(`주식 ${n0(X.R)}만 원 축소` + (X.tf > 0.5 ? ` — 세금 없는 계좌 ${n0(X.tf)}만 원` : "") + (p ? ` — 일반계좌 ${p.name}, 올해 세금 ${n1(p.taxNow)}만 원` : ""));
+  else if (X.R < -0.5) L.push(`주식 ${n0(-X.R)}만 원 확대 (바로 실행)`);
+  if (X.zs[0]) L.push(`다음 납입처: ${X.zs[0].acc} (Z ${X.zs[0].Z.toFixed(3)})`);
+  L.push("", "금액 단위 만 원. 2026년 세법 기준 참고 자료.");
+  return L.join("\n");
+}
+let downloads = null;
+if (window.claude && window.claude.use) window.claude.use("downloads").then(d => { downloads = d; }).catch(() => {});
+const toast = m => { const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 2400); };
+function bindReport(I, X) {
+  $("dl").onclick = async () => {
+    if (!downloads) { toast("이 화면에서는 내려받기를 쓸 수 없습니다. 요약 복사를 이용해 주세요."); return; }
+    const css = document.querySelector("style").textContent;
+    const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>올해의 운용 추천 보고서</title><link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Noto+Serif+KR:wght@600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><style>${css}</style></head><body><section class="band"><div class="wrap"><h1>가계 세후 운용 4단계 추천</h1><p class="find" style="margin-top:12px">${$("find").innerHTML}</p><div class="steps">${$("steps").innerHTML}</div><div class="opts">${$("opts").innerHTML}</div></div></section><main class="band"><div class="wrap rep">${$("report").innerHTML}</div></main></body></html>`;
+    const fname = "Annual_Plan_Report_" + I.name.replace(/[^\p{L}\p{N}]+/gu, "_").replace(/^_|_$/g, "") + ".html";
+    try { await downloads.save({ filename: fname, data: html }); toast("보고서를 저장했습니다. 브라우저에서 열어 인쇄하면 PDF가 됩니다."); }
+    catch (e) { toast(e && e.code === "declined" ? "내려받기를 취소했습니다." : "내려받지 못했습니다. 요약 복사를 이용해 주세요."); }
+  };
+  $("cp").onclick = async () => { try { await navigator.clipboard.writeText(summaryText(I, X)); toast("요약을 복사했습니다."); } catch (e) { toast("복사하지 못했습니다."); } };
+}
+let last = null;
+function markStale() { if (last) { $("result").classList.add("stale"); $("report").classList.add("stale-rep"); } }
+function run() {
+  $("err").textContent = "";
+  let I, X;
+  try { I = readInputs(); X = compute(I); } catch (e) { $("err").textContent = e.message; return; }
+  last = { I, X };
+  $("empty").hidden = true; $("res").hidden = false; $("repband").hidden = false;
+  $("result").classList.remove("stale"); $("report").classList.remove("stale-rep");
+  render(I, X);
+  if (window.innerWidth <= 860 && run.clicked) $("result").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+}
+$("calc").onclick = () => { run.clicked = true; run(); $("calc").textContent = "다시 계산하기"; };
+document.querySelector(".inputs").addEventListener("input", () => { try { readInputs(); } catch (e) {} markStale(); });
+document.querySelector(".inputs").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT") { run.clicked = true; run(); } });
+try { readInputs(); } catch (e) {}
+run();
+}
+</script>
+</body>
+</html>
