@@ -85,3 +85,12 @@ Assignment/W13_특강_Assignment/2_Example_MVP/
 
 # 특강 VI 종합 교과서·강의덱 빌드 스크립트 — 로컬 전용(설명은 그 폴더 README.md)
 특강/특강VI_세금효율투자/04_종합_교과서·강의덱/_build/
+
+# 연기금후반부_보충 — 저장소에 이미 있는 파일의 사본과 zip 원본은 올리지 않는다(2026-12-01)
+#   Tax_Aware_Strategy_* → 특강/특강VI_세금효율투자/03_…/3_세후전략·ETF분할모형/
+#   W15_TPA_Prelearning_* → 특강/특강VIII_총포트폴리오접근TPA/
+#   FX_Tax_Assignments_Student/ → Assignment/W13_특강_Assignment/1_Student/
+연기금후반부_보충/*.zip
+연기금후반부_보충/Tax_Aware_Strategy_*
+연기금후반부_보충/W15_TPA_Prelearning_*
+연기금후반부_보충/FX_Tax_Assignments_Student/
