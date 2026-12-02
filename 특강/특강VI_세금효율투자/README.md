@@ -43,6 +43,12 @@
 
 `_build/`(다시 만들 때 쓰는 스크립트)는 공개 저장소에 올리지 않는다.
 
+## 05_최종팀과제_김교수2억자산관리 (2026-12-02 다운로드)
+
+| 자료 | 쪽 | 무엇을 다루나 |
+|---|---:|---|
+| [`KimProfessor_Final_Assignment_KR.pdf`](05_최종팀과제_김교수2억자산관리/KimProfessor_Final_Assignment_KR.pdf) | 8 | **김교수의 2억 원 자산관리 실습과제** — 최종 팀별 과제(4팀, 기준일 2026-12-01). `4_ALM_Model/lecture/Korea_ALM_Model_Deck.pdf`의 세후계수 · 배치 LP · 공동 QP · λ와 Z를 실습하고, 10년 현금흐름(납입한도 · 금융소득종합과세 · 건강보험료)으로 확장해 HTML MVP를 만든다. 제출은 ZIP 1개와 시연 MP4 1개 (docx 함께) |
+
 ## 그 밖
 
 - `쇼릴_Huang자산배치_5분/` — 5분 쇼릴(원전은 이전판 강의노트 II)
@@ -56,3 +62,4 @@
 - 2026-11-28 ALM 모델 강의덱(50장) · 워크북(11장)을 받아 `4_ALM_Model/lecture/`에 넣음(다운로드 `_1` 중복 사본 삭제). PDF는 Pretendard로 다시 변환(받은 PDF는 Noto Sans CJK).
 - 2026-11-29 세금효율 투자 3부작 15개 파일을 받아 `03_세금효율투자3부작_계좌배치·실현시점·세후전략/`에 넣음. 기존 파일과 같은 사본은 없었고, Tax Timing 강의노트 I판은 II판(용어 정비본)과 겹쳐 삭제. Tax Timing · 세후전략 덱 · 워크북 PDF는 Pretendard로 다시 변환(받은 PDF는 Noto Sans CJK, 쪽수 같음).
 - 2026-11-29 종합편 `04_종합_교과서·강의덱/` 신설 — 교과서(Claude Docs → docx·PDF)와 강의덱 49장.
+- 2026-12-02 최종 팀과제 안내문(docx)을 받아 `05_최종팀과제_김교수2억자산관리/`에 넣음. PDF는 Pretendard로 변환(받은 docx는 Noto Sans CJK, 8쪽).
