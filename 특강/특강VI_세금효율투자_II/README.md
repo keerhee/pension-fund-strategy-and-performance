@@ -22,6 +22,7 @@ flowchart LR
 | M4–M5 공동 QP, 10년 현금흐름 엔진 | [`Tax_M4_M5_Deck.pdf`](M4_M5_공동QP와10년엔진/Tax_M4_M5_Deck.pdf) (45) | [`Tax_M4_M5_Workbook.pdf`](M4_M5_공동QP와10년엔진/Tax_M4_M5_Workbook.pdf) (13) | [`Tax_P4_P5_Problems.pdf`](M4_M5_공동QP와10년엔진/Tax_P4_P5_Problems.pdf) |
 | M6 검증과 MVP | [`Tax_M6_Deck.pdf`](M6_검증과MVP/Tax_M6_Deck.pdf) (38) | [`Tax_M6_Workbook.pdf`](M6_검증과MVP/Tax_M6_Workbook.pdf) (13) | [`Tax_P6_Problems.pdf`](M6_검증과MVP/Tax_P6_Problems.pdf) |
 | X 다음 레벨의 확장 | [`Tax_X_Extension_Deck.pdf`](X_확장/Tax_X_Extension_Deck.pdf) (35) | — | 특강 과제 3, 4 ([`Assignment/W13_특강_Assignment/1_Student/`](../../Assignment/W13_특강_Assignment/1_Student/)) |
+| F 수학적 정식화 (M0–M6을 다섯 식 묶음으로, 이전 통합 수학 모형과 대조) | [`Tax_F_Formal_Model_Deck.pdf`](F_수학적정식화/Tax_F_Formal_Model_Deck.pdf) (56) | — | 강의노트 [`Tax_F_Formal_Model_II.md`](F_수학적정식화/Tax_F_Formal_Model_II.md), 검산 [`formal_model_check.py`](F_수학적정식화/formal_model_check.py) |
 
 괄호 안은 쪽수다. 연습문제는 문제지마다 md 원본이 같은 폴더에 있다. 문제마다 계산 문항 하나와 판단 문항 둘로 되어 있고, 강의 예제와 다른 가계를 쓴다.
 
