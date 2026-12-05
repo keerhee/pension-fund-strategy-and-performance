@@ -12,6 +12,7 @@
 | W11 | `W11_Final_Assignment_Factor_Audition/` | 파이널 과제 | 팩터 오디션 — `1_Easy/`(5단계) 먼저, `2_Advanced/`(6단계 검정 엔진) 심화. 153개 팩터 중 최대 10개를 Claude Code로 판정, 단순 t값 vs JKP 계층 베이지안, IC 안건서 결재 |
 | W12 | `W12_Team_Project_Factor_Adoption/` | 팀 프로젝트 | 국내주식 팩터 도입 — 1팀 가치 · 2팀 모멘텀 · 3팀 규모 · 4팀 결합 (미국 90년 + JKP 표본 밖·한국 검증) |
 | W13 | `W13_특강_Assignment/` | 개인 과제 | 통화헤지 · 세금효율 투자 — 통화헤지(1 해외 부동산 헤지 재설계 · 2 파라메트릭 오버레이) 하나 + 세금(3 Huang 자산배치 · 4 인출 설계) 하나. 보고서 · 영상 · MVP · Python zip. `2_Example_MVP/`는 마감 뒤 공개 |
+| W14 | `W14_Tax_Efficient_Assignment/` | 최종 팀과제 | 세금효율 투자 — 김교수의 2억 원 자산관리(4팀, 실습 1~4 + HTML MVP). 준비 강의 M2–M3 덱·워크북, 연습문제 P2–P3. `2_Instructor/`에 모범답안 덱 II · 종합 강의노트 II · 풀이 |
 | 공용 | `BAF634_Factor_Data/` | 데이터·도구 | W02·W10·W12 공용 데이터와 계산 도구 `factor_lab.py` — KAIST BAF634(2025) `Problem_Set_2.xls` 기반. 초보자용 실행 가이드(`Lab_Run_Guide_Beginner.pdf`)와 Colab 노트북 포함 |
 
 ## 폴더 안 구성

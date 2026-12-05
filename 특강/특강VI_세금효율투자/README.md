@@ -33,6 +33,7 @@
 | [`1_Huang계좌배치/…Deck.pdf`](03_세금효율투자3부작_계좌배치·실현시점·세후전략/1_Huang계좌배치/Huang_Tax_Efficient_Investing_Deck.pdf) | 84 | **세금 효율적 투자** — Huang(2008) 계좌배치 모형과 정교화, 한국 적용, TDF 확장. 손계산 워크북 [`…Workbook.pdf`](03_세금효율투자3부작_계좌배치·실현시점·세후전략/1_Huang계좌배치/Huang_Tax_Efficient_Investing_Workbook.pdf) 19쪽 (PDF만 받음, 글꼴 Noto Sans CJK) |
 | [`2_TaxTiming실현시점/Tax_Timing_Deck.pdf`](03_세금효율투자3부작_계좌배치·실현시점·세후전략/2_TaxTiming실현시점/Tax_Timing_Deck.pdf) | 56 | **Tax Timing — 언제, 무엇을 팔 것인가** — Ang(2014) 12장 · Constantinides(1983·1984), 과세이연 · 동결효과 · 택스로스 하베스팅 · 한국 해외주식 기본공제 · 대주주 판정 · 증여 이월과세, Claude Code 구현. 워크북 14쪽, 강의노트 II판 md (pptx 함께) |
 | [`3_세후전략·ETF분할모형/Tax_Aware_Strategy_Deck.pdf`](03_세금효율투자3부작_계좌배치·실현시점·세후전략/3_세후전략·ETF분할모형/Tax_Aware_Strategy_Deck.pdf) | 65 | **세후 투자전략과 절세 분할 매수 모형** — 자산배분 · 계좌배치 · 실현 시점을 실행 전략으로, 선입선출 아래 ETF 바구니 최적화. 워크북 14쪽, 전략 제안 `Tax_Aware_Strategy_Proposals_KR.md`, 모형 수식 설계 `ETF_Split_Tax_Model_KR.md` (pptx 함께) |
+| [`4_통합수학모형/Unified_Tax_Model_KR.md`](03_세금효율투자3부작_계좌배치·실현시점·세후전략/4_통합수학모형/Unified_Tax_Model_KR.md) | [덱 PDF](03_세금효율투자3부작_계좌배치·실현시점·세후전략/4_통합수학모형/Unified_Tax_Model_Deck.pdf) (62장) | **세금효율 투자 통합 수학 모형** — 세 편을 하나의 문제와 세 개의 가격(계좌 자리값 λ, 평가이익의 가격 θ, 올해 한계세율 m)으로 묶는다. 기호는 II 과정판 표준 기호표를 따르고, 사례는 서 과장(규칙집)과 해외상장 ETF 두 바구니(실제 제도)로 나눴다. 검산 코드 `unified_tax_model.py`(II 과정판 모형과 직접 대조) |
 
 ## 04_종합_교과서·강의덱 (2026-11-29 제작)
 
@@ -65,3 +66,4 @@
 - 2026-11-29 세금효율 투자 3부작 15개 파일을 받아 `03_세금효율투자3부작_계좌배치·실현시점·세후전략/`에 넣음. 기존 파일과 같은 사본은 없었고, Tax Timing 강의노트 I판은 II판(용어 정비본)과 겹쳐 삭제. Tax Timing · 세후전략 덱 · 워크북 PDF는 Pretendard로 다시 변환(받은 PDF는 Noto Sans CJK, 쪽수 같음).
 - 2026-11-29 종합편 `04_종합_교과서·강의덱/` 신설 — 교과서(Claude Docs → docx·PDF)와 강의덱 49장.
 - 2026-12-02 최종 팀과제 안내문(docx)을 받아 `05_최종팀과제_김교수2억자산관리/`에 넣음. PDF는 Pretendard로 변환(받은 docx는 Noto Sans CJK, 8쪽).
+- 2026-12-03 3부작 폴더에 `4_통합수학모형/` 신설 — 세 편을 묶는 통합 수학 모형(md)과 검산 코드. 기호와 서 과장 사례 숫자를 II 과정판에 맞췄다. 같은 날 네이비 덱 `Unified_Tax_Model_Deck`(46장, pptx·PDF) 추가. 이어서 v1.1 — 공동 QP 해설(두 단계 읽기, 손계산 해), 실현 시점의 동적 모형(θ 점화식, 선택권의 값), 거래의 자리(실현은 일반계좌, 리밸런싱은 절세계좌)를 보강했고 덱은 62장이 됐다. v1.2 — II판 정식화(`특강VI_세금효율투자_II/F_수학적정식화`)와 대조해 사례 A ⑥-1의 자리값 표현 한 곳을 바로잡았다(숫자 60항목은 일치).

@@ -23,6 +23,7 @@ flowchart LR
 | M6 검증과 MVP | [`Tax_M6_Deck.pdf`](M6_검증과MVP/Tax_M6_Deck.pdf) (38) | [`Tax_M6_Workbook.pdf`](M6_검증과MVP/Tax_M6_Workbook.pdf) (13) | [`Tax_P6_Problems.pdf`](M6_검증과MVP/Tax_P6_Problems.pdf) |
 | X 다음 레벨의 확장 | [`Tax_X_Extension_Deck.pdf`](X_확장/Tax_X_Extension_Deck.pdf) (35) | — | 특강 과제 3, 4 ([`Assignment/W13_특강_Assignment/1_Student/`](../../Assignment/W13_특강_Assignment/1_Student/)) |
 | F 수학적 정식화 (M0–M6을 다섯 식 묶음으로, 이전 통합 수학 모형과 대조) | [`Tax_F_Formal_Model_Deck.pdf`](F_수학적정식화/Tax_F_Formal_Model_Deck.pdf) (56) | — | 강의노트 [`Tax_F_Formal_Model_II.md`](F_수학적정식화/Tax_F_Formal_Model_II.md), 검산 [`formal_model_check.py`](F_수학적정식화/formal_model_check.py) |
+| S 보충: 은퇴자산의 세금효율 배치 (10억 원 은퇴자 사례, 연금계좌·ISA·일반계좌와 금융소득종합과세·건강보험료 기준선) | [`Retirement_Tax_Placement_bj.pdf`](S_보충_은퇴자산세금효율배치/Retirement_Tax_Placement_bj.pdf) (30) | — | 문서 [`Retirement_Tax_Efficient_Placement.md`](S_보충_은퇴자산세금효율배치/Retirement_Tax_Efficient_Placement.md) ([PDF](S_보충_은퇴자산세금효율배치/Retirement_Tax_Efficient_Placement.pdf) 7쪽, docx). 2026년 12월 기준 실제 제도를 쓰므로 M0–M6의 단순화 규칙집과 숫자를 섞지 않는다 |
 
 괄호 안은 쪽수다. 연습문제는 문제지마다 md 원본이 같은 폴더에 있다. 문제마다 계산 문항 하나와 판단 문항 둘로 되어 있고, 강의 예제와 다른 가계를 쓴다.
 
@@ -87,4 +88,5 @@ flowchart LR
 - 모듈 폴더마다 본편 덱, 손계산 워크북, 연습문제(pdf · md)가 있다. 덱 · 워크북 PDF는 Pretendard로 변환했다.
 - `00_과정안내_강의노트/`: 통합 강의노트 II판(md · pdf), 그림 `fig/`, 파이썬 모형 `model/`.
 - 연습문제 풀이, 최종 팀과제 모범답안, 과정 설계 문서, pptx · docx 원본은 공개 저장소에 올리지 않는다.
+- `S_보충_은퇴자산세금효율배치/`: W14 보충 자료 「은퇴자산의 세금효율 배치」 문서(md · docx · pdf)와 덱(pptx · pdf) (2026-12-05 다운로드). PDF 두 개는 Pretendard로 다시 만들었다.
 - 원래 자료는 옆 폴더 [`특강VI_세금효율투자/`](../특강VI_세금효율투자/)에 그대로 있다.
