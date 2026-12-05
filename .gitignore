@@ -34,7 +34,7 @@ __pycache__/
 *.pyc
 
 # 제3자 스킬 사본 — 원 저장소에서 받는다 (설치 명령은 XS 강의본 23쪽)
-특강/특강I_자율주행포트폴리오/self-driving-mvp/.claude/skills/harness/
+특강/11_XS_자율주행포트폴리오/self-driving-mvp/.claude/skills/harness/
 
 # 작업 부산물
 _구판/
@@ -53,13 +53,11 @@ _구판/
 *.mov
 
 # 보충교재 — 덱 빌드 소스(스크립트·중간 그림)는 올리지 않는다
-보충교재/14_TPA/TPA_Brief_Deck_Source_v01/
-# 대체투자 폴더는 과정 덱(02_Courses)·사모대출 브리핑(05_PrivateCredit_Stress)·유동성 최적화(06_Liquidity_Optimization)의 PDF만 공개한다 — 펀드 덱·확장판·대시보드·README는 제외
-보충교재/13_대체투자/*
-!보충교재/13_대체투자/02_Courses/
-!보충교재/13_대체투자/05_PrivateCredit_Stress/
-!보충교재/13_대체투자/06_Liquidity_Optimization/
-보충교재/13_대체투자/06_Liquidity_Optimization/code/
+특강/10_W15_TPA/_build/
+# 특강 대체투자(옛 보충교재 13)는 과정 덱·사모대출 브리핑·유동성 최적화 PDF만 공개한다 — Cerberus 펀드 덱·확장판·대시보드는 제외
+특강/09_W14_대체투자/4_Cerberus_펀드덱/
+특강/09_W14_대체투자/도구_매크로시장모니터/
+특강/09_W14_대체투자/3_유동성제약최적화/code/
 _build/lecfix/_eq/
 _build/lecfix/_art/
 보충교재/09_위험관리와적극적운용/적극적운용의기본법칙/FLAM_Deck_Source/
@@ -81,23 +79,15 @@ _build/final_project_deck/
 
 # 과제 예시 MVP(채점 기준값이 보임)는 마감 뒤 공개, 기준 구현(정답 수치)은 비공개 — 로컬에만 둔다.
 Assignment/W13_특강_Assignment/2_Example_MVP/
-특강/특강VIII_총포트폴리오접근TPA/4_W15_TPA_Assignments/2_Example_MVP/
-특강/특강VIII_총포트폴리오접근TPA/4_W15_TPA_Assignments/4_Reference_Python/
+특강/10_W15_TPA/4_W15_TPA_Assignments/2_Example_MVP/
+특강/10_W15_TPA/4_W15_TPA_Assignments/4_Reference_Python/
 
 # 특강 VI 종합 교과서·강의덱 빌드 스크립트 — 로컬 전용(설명은 그 폴더 README.md)
-특강/특강VI_세금효율투자/04_종합_교과서·강의덱/_build/
+특강/08_W13_세금효율투자/세금효율투자_I/04_종합_교과서·강의덱/_build/
 
-# 연기금후반부_보충 — 저장소에 이미 있는 파일의 사본과 zip 원본은 올리지 않는다(2026-12-01)
-#   Tax_Aware_Strategy_* → 특강/특강VI_세금효율투자/03_…/3_세후전략·ETF분할모형/
-#   W15_TPA_Prelearning_* → 특강/특강VIII_총포트폴리오접근TPA/
-#   FX_Tax_Assignments_Student/ → Assignment/W13_특강_Assignment/1_Student/
-연기금후반부_보충/*.zip
-연기금후반부_보충/Tax_Aware_Strategy_*
-연기금후반부_보충/W15_TPA_Prelearning_*
-연기금후반부_보충/FX_Tax_Assignments_Student/
 
 # 특강 VI II — 풀이·교수용·빌드 산출물은 공개 저장소에 올리지 않는다.
-특강/특강VI_세금효율투자_II/_교수용/
-특강/특강VI_세금효율투자_II/**/_풀이_교수용/
-특강/특강VI_세금효율투자_II/00_과정안내_강의노트/_build_note/
-특강/특강VI_세금효율투자_II/00_과정안내_강의노트/results/
+특강/08_W13_세금효율투자/_교수용/
+특강/08_W13_세금효율투자/**/_풀이_교수용/
+특강/08_W13_세금효율투자/00_과정안내_강의노트/_build_note/
+특강/08_W13_세금효율투자/00_과정안내_강의노트/results/

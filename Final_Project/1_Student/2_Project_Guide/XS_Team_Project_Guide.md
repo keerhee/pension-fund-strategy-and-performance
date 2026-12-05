@@ -655,5 +655,5 @@ LLM의 판단 부분(리서치 메모 문장, 검토 의견, 투표 순위)은 �
 - Thinking Machines Lab. *Defeating Nondeterminism in LLM Inference*.
 - revfactory/harness — Claude Code 에이전트 팀 설계 메타 스킬 (Apache-2.0).
 - 공개 구현: github.com/chirindaopensource/agentic_architecture_for_institutional_asset_management
-- 이 과정 특강 XS: `특강/특강I_자율주행포트폴리오/` (강의본·IC 케이스·self-driving-mvp)
+- 이 과정 특강 XS: `특강/11_XS_자율주행포트폴리오/` (강의본·IC 케이스·self-driving-mvp)
 - 예시 MVP: 배포 묶음의 `3_Example_MVP/` (이 과제의 제출물 모양 · 채점 콘솔)

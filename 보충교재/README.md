@@ -22,17 +22,13 @@
 | [`08_중간고사문항해설/`](08_%EC%A4%91%EA%B0%84%EA%B3%A0%EC%82%AC%EB%AC%B8%ED%95%AD%ED%95%B4%EC%84%A4/) | **W08** 중간시험 | 모의시험 II 문항 해설 두 편 — LDI 헤지 · 레딩턴, 동적 포트폴리오 · TDF |
 | [`09_위험관리와적극적운용/`](09_%EC%9C%84%ED%97%98%EA%B4%80%EB%A6%AC%EC%99%80%EC%A0%81%EA%B7%B9%EC%A0%81%EC%9A%B4%EC%9A%A9/) | **W09** 위험관리와성과평가 | `VaR와미달손실확률/` VaR · 미달손실확률 · `적극적운용의기본법칙/` FLAM 일반화 식과 증명 · `상용위험모형/` Barra · Axioma 작동 원리와 손계산 워크북 · `켈리기준/` 켈리 기준 입문 · `알파예측과켈리베팅/` 알파 = IC × TE × 점수에서 켈리 비중까지(강의 · 워크북) |
 | [`10_데이터/`](10_%EB%8D%B0%EC%9D%B4%ED%84%B0/) | **W10** 주식퀀트모델 · XS | 주식 데이터 아키텍처 검토 |
-| [`11_팩터/`](11_%ED%8C%A9%ED%84%B0/) | **W12** 팩터투자 | Fama-French 3요인 · Quality·Defensive · `팩터오디션/` 팩터 오디션 실습 세트(입문 프라이머 · 본 강의 · QDL 가이드 · SDAM 실습 · APT 실습) |
-| [`12_매크로전략/`](12_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5/) | **W13** 글로벌매크로와CTA · SS1 | 글로벌 매크로·국제금융·캐리·추세추종·인플레이션 헤지 강의덱 11편 + 외부 참고자료 11편 |
-| [`13_대체투자/`](13_%EB%8C%80%EC%B2%B4%ED%88%AC%EC%9E%90/) | **W14** 대체투자와비유동성 | `02_Courses/` Direct Lending · Residential Credit·ABS · `05_PrivateCredit_Stress/` 사모대출 스트레스 2026 · `06_Liquidity_Optimization/` KIC 환수 한도 · 유동성 제약 자산배분 최적화 |
-| [`14_TPA/`](14_TPA/) | **W15** TPA | TPA 설계 프레임 · 13F 전략적 공시와 포식적 거래 |
 | [`15_포식적거래/`](15_%ED%8F%AC%EC%8B%9D%EC%A0%81%EA%B1%B0%EB%9E%98/) | W15 TPA · W06 LDI | 포식적 거래 본편 4부 + 손계산 워크북 |
-| [`16_자율주행자산운용/`](16_%EC%9E%90%EC%9C%A8%EC%A3%BC%ED%96%89%EC%9E%90%EC%82%B0%EC%9A%B4%EC%9A%A9/) | XS · 기말 팀 프로젝트 | 자율운행 자산운용 운영체계 기안 · 투자정책서(IPS) · IPS 조항 예문집 |
-| [`17_자율운용기금MVP/`](17_%EC%9E%90%EC%9C%A8%EC%9A%B4%EC%9A%A9%EA%B8%B0%EA%B8%88MVP/) | 기말 팀 프로젝트 · 공통 학습자료 | 자율운용 기금 MVP의 기본 개념 — 기금 목적 · 유동성 · 후보안 · 심의 규칙 · 자율 에이전트 설계 |
 | [`18_거버넌스된자기진화/`](18_%EA%B1%B0%EB%B2%84%EB%84%8C%EC%8A%A4%EB%90%9C%EC%9E%90%EA%B8%B0%EC%A7%84%ED%99%94/) | 자율운용 · 논문 리뷰 | Steward — 불변 코어를 가진 멀티에이전트 LLM 운용 시스템의 거버넌스된 자기진화 |
-| [`19_세금효율투자_자산배치/`](19_%EC%84%B8%EA%B8%88%ED%9A%A8%EC%9C%A8%ED%88%AC%EC%9E%90_%EC%9E%90%EC%82%B0%EB%B0%B0%EC%B9%98/) | 특별 세션 · 개인 연금계좌 | Huang(2008) 세금 차익거래와 한국형 자산배치 — ISA · 연금저축 · IRP 중 어느 계좌에 무엇을 둘지(본편 · 손계산 워크북 · 강의노트) |
 
 W11 채권투자에는 아직 보충교재가 없다. 웹툰 숏폼 같은 영상 자료는 [`../기초영상/`](../%EA%B8%B0%EC%B4%88%EC%98%81%EC%83%81/)에 따로 모았다.
+
+
+> 2026-12-05: `12_매크로전략` · `13_대체투자` · `14_TPA`는 주제별로 나눠 [`특강/`](../%ED%8A%B9%EA%B0%95/)의 해당 주차 폴더에 단계(0_기초 …)를 붙여 옮겼다 — 매크로 · 캐리 · 인플레이션 → `05_W13_매크로투자/0_기초_매크로전략강의/`, 국제금융 → `07_W13_통화헤지/0_기초_국제금융/`, 추세추종 → `06_W13_트렌드팔로잉/0_기초_추세추종과TS모멘텀/`, 저위험 전략 · 팩터 참고자료 → `04_W12_팩터투자/0_기초_저위험전략/`, 실질자산 · 사모신용 · 유동성 → `09_W14_대체투자/`, TPA 프레임 · 13F → `10_W15_TPA/`. `11_팩터`는 팩터 오디션 → `03_W11_전략오디션·퀀트데스크/0_팩터오디션/`, Fama-French 이전판 → `04_W12_팩터투자/FF_BARRA_팩터모형/`, Quality·Defensive → `04_W12_팩터투자/0_기초_저위험전략/`으로 옮겼다. `16_자율주행자산운용` · `17_자율운용기금MVP`는 `11_XS_자율주행포트폴리오/`의 1~4단계로 옮겼다. `19_세금효율투자_자산배치`(Huang II판)는 특강 `08_W13_세금효율투자/세금효율투자_I/`에 같은 파일과 새 판(V)이 있어 지웠다.
 
 ### 옛 번호로 찾을 때
 
@@ -41,17 +37,17 @@ W11 채권투자에는 아직 보충교재가 없다. 웹툰 숏폼 같은 영�
 | 옛 폴더 | 새 위치 |
 |---|---|
 | `02_CMA_W03` | `02_CMA/` |
-| `03_팩터_W12` | `11_팩터/` |
-| `04_TPA_W15` | `14_TPA/` |
+| `03_팩터_W12` | `../특강/03_W11_전략오디션·퀀트데스크/0_팩터오디션/` · `../특강/04_W12_팩터투자/` (2026-12-05 특강으로 옮김) |
+| `04_TPA_W15` | `../특강/10_W15_TPA/` (2026-12-05 특강으로 옮김) |
 | `05_데이터` | `10_데이터/` |
 | `06_위험기반배분_W05` | `04_위험기반배분과HRP/위험기반배분/` |
 | `07_블랙리터맨_W04` | `03_MVO와블랙리터맨/블랙리터맨/` |
-| `08_대체투자_W14` | `13_대체투자/` |
+| `08_대체투자_W14` | `../특강/09_W14_대체투자/` (2026-12-05 특강으로 옮김) |
 | `09_HRP와NCO_W05` | `04_위험기반배분과HRP/HRP와NCO/` |
 | `10_RMT필터_W04` | `03_MVO와블랙리터맨/RMT공분산필터/` |
-| `11_매크로전략_W13` | `12_매크로전략/` |
+| `11_매크로전략_W13` | `../특강/05_W13_매크로투자/0_기초_매크로전략강의/` 등 (2026-12-05 특강으로 옮김) |
 | `12_포식적거래` | `15_포식적거래/` |
-| `13_자율주행자산운용` | `16_자율주행자산운용/` |
+| `13_자율주행자산운용` | `../특강/11_XS_자율주행포트폴리오/` (2026-12-05 특강으로 옮김) |
 | `14_강화학습포트폴리오` | `07_강화학습포트폴리오/` |
 | `15_적극적운용의기본법칙` | `09_위험관리와적극적운용/적극적운용의기본법칙/` |
 | `16_Garleanu_Pedersen모델` | W07 보강 2-1로 옮김 (2026-10-07) |
@@ -237,79 +233,6 @@ W07 SS2의 리밸런싱 규칙(밴드·빈도)과 같은 질문을 동적 최적
 
 백테스트·라이브트레이딩용 주가·재무 DB를 어떻게 쌓았고 무엇이 막혔는지 검토한 자료다. CRSP·Compustat·TAQ가 어디까지 구독돼 있는지, 회사-종목 연결이 왜 절반에서 끊기는지, PIT 재무를 무료로 확보하는 길(SEC EDGAR XBRL)이 정리돼 있다. W10 퀀트 모델과 XS에서 yfinance 밖의 데이터를 쓰려 할 때 먼저 본다. [실습 데이터 가이드](../_%EA%B3%BC%EC%A0%95%EC%9A%B4%EC%98%81/)도 함께 본다.
 
-## 11_팩터 — W12 팩터투자
-
-| 자료 | 쪽 | 무엇을 다루나 |
-|---|---:|---|
-| [`FamaFrench_Model_ZeroOne.pdf`](11_%ED%8C%A9%ED%84%B0/FamaFrench_Model_ZeroOne.pdf) | 29 | Fama-French 3요인 모델 — 이상현상에서 팩터로, 25 포트폴리오 구성법 |
-| [`Moskowitz_Quality_Defensive_Investing.pdf`](11_%ED%8C%A9%ED%84%B0/Moskowitz_Quality_Defensive_Investing.pdf) | 36 | Quality·Defensive 투자 — 좋은 기업을 합리적 가격에, 안전한 자산에 레버리지를 (Yale SOM Master Class) |
-
-W12 강의본이 결론만 쓰는 대목의 근거다. Fama-French로 팩터의 구성법을, Moskowitz로 Quality·Defensive를 본다.
-
-**팩터오디션** — 팩터 오디션 실습 세트. 프라이머 → 본 강의 → QDL 가이드 → 실습 순서로 진행한다. 준비물은 BAF634 저장소(github.com/jaepil-choi/KAIST-BAF634-2025)와 강의 데이터, Claude Code(수강생은 지시문으로 시킨다). 실습 코드와 지시문은 실제 JKP 데이터로 실행해 보지 않았다.
-
-| 자료 | 쪽 | 무엇을 다루나 |
-|---|---:|---|
-| [`Factor_Model_Intro_Primer_Navy_V.pdf`](11_%ED%8C%A9%ED%84%B0/%ED%8C%A9%ED%84%B0%EC%98%A4%EB%94%94%EC%85%98/1_Primer/Factor_Model_Intro_Primer_Navy_V.pdf) | 62 | **팩터 모델 입문 — 비전공자용 사전학습** — 수익률과 위험 · CAPM · 팩터 · 다중검정 보정(본페로니·홀름·BH·BY) · 경험적 베이지안 · 부록 Bryzgalova·Huang·Julliard 2023 |
-| [`Factor_Audition_Lecture_Navy_II.pdf`](11_%ED%8C%A9%ED%84%B0/%ED%8C%A9%ED%84%B0%EC%98%A4%EB%94%94%EC%85%98/2_Lecture/Factor_Audition_Lecture_Navy_II.pdf) | 45 | **팩터 오디션 — 본 강의** — 팩터 동물원 · 계층적 베이지안 검정 · 한국 재현율 · 사전 등록과 시점 규칙 · 드로다운 대응 · SDAM 리서치 에이전트 |
-| [`QDL_Beginner_Guide.md`](11_%ED%8C%A9%ED%84%B0/%ED%8C%A9%ED%84%B0%EC%98%A4%EB%94%94%EC%85%98/3_QDL_Guide/QDL_Beginner_Guide.md) | — | **QDL 사용 가이드** — 설치 · 데이터 배치 · 함수 다섯 개 · 처음 해 보는 연습 다섯 개 |
-| [`Factor_Audition_SDAM_Lab_III.md`](11_%ED%8C%A9%ED%84%B0/%ED%8C%A9%ED%84%B0%EC%98%A4%EB%94%94%EC%85%98/4_Lab/Factor_Audition_SDAM_Lab_III.md) | — | **팩터 오디션 SDAM 실습과제** — 0~6단계와 가산 단계 · Claude Code 지시문 P0~P7 · 부록 팩터 복제 연습 |
-| [`LopezLira_Roussanov_APT_Lab.md`](11_%ED%8C%A9%ED%84%B0/%ED%8C%A9%ED%84%B0%EC%98%A4%EB%94%94%EC%85%98/5_Extra_APT_Lab/LopezLira_Roussanov_APT_Lab.md) | — | **Lopez-Lira · Roussanov APT 실습 (별도)** — BAF634용 — 베타중립 포트폴리오 구현 |
-
-## 12_매크로전략 — W13 글로벌매크로와CTA · SS1 통화 헤지
-
-**강의덱** (11편 · 373쪽) — 파일명의 `11-5주차`·`12-0주차` 같은 번호는 2024년 과정의 주차라 이 과정의 주차와 다르다.
-
-| 자료 | 쪽 | 무엇을 다루나 |
-|---|---:|---|
-| [`12-0주차 글로벌 매크로 101.pdf`](12_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5/%EA%B0%95%EC%9D%98%EB%8D%B1/12-0%EC%A3%BC%EC%B0%A8%20%EA%B8%80%EB%A1%9C%EB%B2%8C%20%EB%A7%A4%ED%81%AC%EB%A1%9C%20101.pdf) | 20 | **글로벌 매크로 101** — Wellington 웨비나 정리 — 글로벌 매크로란 무엇인가, 배분 효과, 유리한 환경, 위험 요소 |
-| [`12-1주차 글로벌 매크로.pdf`](12_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5/%EA%B0%95%EC%9D%98%EB%8D%B1/12-1%EC%A3%BC%EC%B0%A8%20%EA%B8%80%EB%A1%9C%EB%B2%8C%20%EB%A7%A4%ED%81%AC%EB%A1%9C.pdf) | 25 | **글로벌 매크로 전략** — 수요·공급 충격과 네 경제 환경, 연준 점도표, 국가 선택·캐리·교역조건·수익률 곡선·버블 거래 |
-| [`12-2-1주차 국제금융_기초.pdf`](12_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5/%EA%B0%95%EC%9D%98%EB%8D%B1/12-2-1%EC%A3%BC%EC%B0%A8%20%EA%B5%AD%EC%A0%9C%EA%B8%88%EC%9C%B5_%EA%B8%B0%EC%B4%88.pdf) | 28 | **국제금융 기초** — 무차익 환율, PPP, UIP·CIP, 선도 프리미엄 퍼즐, 피셔 방정식 |
-| [`국제금융_기초2.pdf`](12_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5/%EA%B0%95%EC%9D%98%EB%8D%B1/%EA%B5%AD%EC%A0%9C%EA%B8%88%EC%9C%B5_%EA%B8%B0%EC%B4%882.pdf) | 62 | **국제금융 기초 2** — PPP·UIP·피셔 방정식, 위험회피와 UIP, 통화위기 모형, 통화·금리 스왑 |
-| [`12-2주차 캐리전략_Pedersen.pdf`](12_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5/%EA%B0%95%EC%9D%98%EB%8D%B1/12-2%EC%A3%BC%EC%B0%A8%20%EC%BA%90%EB%A6%AC%EC%A0%84%EB%9E%B5_Pedersen.pdf) | 25 | **캐리 전략 (Pedersen)** — 자산군별 캐리의 정의와 수익 예측력, 위험 노출, 드로다운과 경기침체 위험 |
-| [`12-3주차 추세추종과 TS 모멘텀 전략.pdf`](12_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5/%EA%B0%95%EC%9D%98%EB%8D%B1/12-3%EC%A3%BC%EC%B0%A8%20%EC%B6%94%EC%84%B8%EC%B6%94%EC%A2%85%EA%B3%BC%20TS%20%EB%AA%A8%EB%A9%98%ED%85%80%20%EC%A0%84%EB%9E%B5.pdf) | 13 | **추세추종과 시계열 모멘텀** — Managed Futures와 시계열 모멘텀 — 추세의 수명주기, 100년 백테스트, 구현 비용과 위험 |
-| [`Global Macro Risk Model for factors.pdf`](12_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5/%EA%B0%95%EC%9D%98%EB%8D%B1/Global%20Macro%20Risk%20Model%20for%20factors.pdf) | 45 | **글로벌 매크로 위험 모형과 팩터** — 가치·모멘텀 수익을 글로벌 거시 위험요인으로 설명 (Cooper·Mitrache·Priestley 해설) |
-| [`11-5주차.Defensive_전략_v2.pdf`](12_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5/%EA%B0%95%EC%9D%98%EB%8D%B1/11-5%EC%A3%BC%EC%B0%A8.Defensive_%EC%A0%84%EB%9E%B5_v2.pdf) | 43 | **저위험(Defensive) 전략** — 저변동성·저베타(BAB) 효과, SML이 평평한 이유, 버핏 수익의 팩터 분해 |
-| [`11장_실질자산.pdf`](12_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5/%EA%B0%95%EC%9D%98%EB%8D%B1/11%EC%9E%A5_%EC%8B%A4%EC%A7%88%EC%9E%90%EC%82%B0.pdf) | 19 | **실질자산** — 인플레이션과 실질채권(TIPS)·상품·금·부동산 |
-| [`13주차 인플레이션 헤지전략.pdf`](12_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5/%EA%B0%95%EC%9D%98%EB%8D%B1/13%EC%A3%BC%EC%B0%A8%20%EC%9D%B8%ED%94%8C%EB%A0%88%EC%9D%B4%EC%85%98%20%ED%97%A4%EC%A7%80%EC%A0%84%EB%9E%B5.pdf) | 50 | **인플레이션 헤지 전략** — 인플레이션 국면별 자산 성과와 헤지 포트폴리오 구성 |
-| [`Getting to the Core.pdf`](12_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5/%EA%B0%95%EC%9D%98%EB%8D%B1/Getting%20to%20the%20Core.pdf) | 43 | **Getting to the Core — 인플레이션 위험** — 근원·에너지 인플레이션 충격과 자산군별 베타 (Roussanov 웨비나 해설) |
-
-**참고자료** (11편 · 909쪽) — 외부 논문·리포트·웨비나 슬라이드. 파일명은 `저자_연도_제목_출처`로 고쳤다. 권리는 각 원저작자에게 있다.
-
-| 자료 | 쪽 | 출처 |
-|---|---:|---|
-| [`Global Macro Strategies 101`](12_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5/%EC%B0%B8%EA%B3%A0%EC%9E%90%EB%A3%8C/Wellington_Endowus_2023_Global_Macro_Strategies_101_Webinar.pdf) | 10 | Wellington Management · Endowus 웨비나 슬라이드 (2023) |
-| [`Factor Investing in Currency Markets: Does it Make Sense?`](12_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5/%EC%B0%B8%EA%B3%A0%EC%9E%90%EB%A3%8C/Amundi_Roncalli_et_al_2019_Factor_Investing_in_Currency_Markets_WP-89.pdf) | 116 | Baku·Hervé·Lezmi·Malongo·Roncalli·Xu, Amundi Working Paper 89 (2019) |
-| [`A Global Macroeconomic Risk Model for Value, Momentum, and Other Asset Classes`](12_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5/%EC%B0%B8%EA%B3%A0%EC%9E%90%EB%A3%8C/Cooper_Mitrache_Priestley_2017_Global_Macroeconomic_Risk_Model_Value_Momentum.pdf) | 70 | Cooper·Mitrache·Priestley (2017) 논문 |
-| [`A Global Macroeconomic Risk Model — 발표 슬라이드`](12_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5/%EC%B0%B8%EA%B3%A0%EC%9E%90%EB%A3%8C/Cooper_Mitrache_Priestley_Global_Macroeconomic_Risk_Model_Wharton_Slides.pdf) | 23 | Cooper·Mitrache·Priestley, Wharton Jacobs Levy 발표 |
-| [`Sequencing the Strategy Genome`](12_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5/%EC%B0%B8%EA%B3%A0%EC%9E%90%EB%A3%8C/Lazanas_et_al_2011_Sequencing_the_Strategy_Genome_Barclays.pdf) | 32 | Lazanas·Ghia·Staal·Rennison, Barclays 리스크 프리미엄 보고서 (2011, 현 Bloomberg) |
-| [`Currency Management by International Fixed Income Mutual Funds`](12_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5/%EC%B0%B8%EA%B3%A0%EC%9E%90%EB%A3%8C/Sialm_Zhu_2021_Currency_Management_by_International_Fixed_Income_Funds_NBER_w29082.pdf) | 62 | Sialm·Zhu, NBER Working Paper 29082 (2021) |
-| [`Global Asset Allocation in Fixed Income Markets`](12_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5/%EC%B0%B8%EA%B3%A0%EC%9E%90%EB%A3%8C/Ramaswamy_1997_Global_Asset_Allocation_in_Fixed_Income_Markets_BIS_WP46.pdf) | 35 | Ramaswamy, BIS Working Paper 46 (1997) |
-| [`Tips from TIPS: the Informational Content of TIPS Prices`](12_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5/%EC%B0%B8%EA%B3%A0%EC%9E%90%EB%A3%8C/DAmico_Kim_Wei_2016_Tips_from_TIPS_FEDS_2014-024.pdf) | 88 | D’Amico·Kim·Wei, Fed FEDS 2014-024 (2016 개정판) |
-| [`Getting to the Core: Inflation Risks within and across Asset Classes`](12_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5/%EC%B0%B8%EA%B3%A0%EC%9E%90%EB%A3%8C/Roussanov_Fang_Liu_Getting_to_the_Core_Inflation_Risks_Wharton_Webinar.pdf) | 24 | Roussanov·Fang·Liu, Wharton Jacobs Levy 웨비나 슬라이드 |
-| [`The Empirical Foundations of the Arbitrage Pricing Theory I`](12_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5/%EC%B0%B8%EA%B3%A0%EC%9E%90%EB%A3%8C/Lehmann_Modest_1985_Empirical_Foundations_of_APT_NBER_w1725.pdf) | 64 | Lehmann·Modest, NBER Working Paper 1725 (1985) |
-| [`Factor Investing Handbook`](12_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5/%EC%B0%B8%EA%B3%A0%EC%9E%90%EB%A3%8C/UBS_MSCI_2015_Factor_Investing_Handbook.pdf) | 385 | UBS·MSCI (2015) |
-
-## 13_대체투자 — W14 대체투자와비유동성
-
-| 자료 | 쪽 | 무엇을 다루나 |
-|---|---:|---|
-| [`Direct_Lending_Course_bj.pdf`](13_%EB%8C%80%EC%B2%B4%ED%88%AC%EC%9E%90/02_Courses/Direct_Lending_Course_bj.pdf) | 43 | Direct Lending 종합 과정 — 미들마켓 직접대출, 자본구조와 권리, 가격결정, 운용사 투자 관점 |
-| [`Residential_Credit_ABS_Course_bj.pdf`](13_%EB%8C%80%EC%B2%B4%ED%88%AC%EC%9E%90/02_Courses/Residential_Credit_ABS_Course_bj.pdf) | 52 | Residential Credit와 ABS 투자 — 주거용 신용, 대출 심사, RMBS·ABS 구조 (8주 과정) |
-| [`PrivateCredit_Stress_2026_zeroone.pdf`](13_%EB%8C%80%EC%B2%B4%ED%88%AC%EC%9E%90/05_PrivateCredit_Stress/PrivateCredit_Stress_2026_zeroone.pdf) | 28 | 사모대출 스트레스 2026 — 2008년형 위기가 아니라 비유동 대출 펀드의 첫 신용 사이클. 사모대출·BDC 기본 구조 · 5% 환매 한도 · 2025.9~2026.10 전개 · 장부가 마킹 · 환매 대기열과 역선택 · LTV와 AI 디스럽션 · 2008년 비교와 체크리스트 (2026.10 브리핑) |
-| [`PrivateCredit_Stress_2026_workbook.pdf`](13_%EB%8C%80%EC%B2%B4%ED%88%AC%EC%9E%90/05_PrivateCredit_Stress/PrivateCredit_Stress_2026_workbook.pdf) | 7 | 사모대출 스트레스 2026 손계산 워크북 — 본편의 네 가지 계산(마킹 · 환매 대기열 · LTV)을 계산기 없이 |
-| [`KIC_Liquidity_2026.pdf`](13_%EB%8C%80%EC%B2%B4%ED%88%AC%EC%9E%90/06_Liquidity_Optimization/KIC_Liquidity_2026.pdf) | 26 | KIC, 환수를 견디는 한도 — 대미투자·전략투자계정 시대의 대체투자 유동성 역산. KIC의 유동성 위험은 시장이 아니라 위탁자(정부·한국은행)의 환수에서 온다 · 3층 유동성 · 대체 30%면 환수 여력 429억→53억 달러 · 복합 시나리오 2029년 한도 초과 · 약정을 기준의 72%로 · 가이드 25%의 비용은 기대수익 0.08%p · 다섯 가지 제안과 로드맵. 바로 아래 최적화 덱과 짝 |
-| [`Liquidity_Optimization_2026.pdf`](13_%EB%8C%80%EC%B2%B4%ED%88%AC%EC%9E%90/06_Liquidity_Optimization/Liquidity_Optimization_2026.pdf) | 27 | 유동성 제약 자산배분 최적화 — 비유동 한도를 어림이 아니라 최적화 문제로 푼다. MVO의 한계 → 다기간 확률계획(CRRA γ=3, 시나리오 200~250개, HiGHS 선형계획) · KIC 최적 비유동 32%(γ=5면 16%, 프리미엄·세컨더리 조건에 따라 15~37%) · NPS 최적해는 하강 글라이드패스 · 두 기관 비교와 한계. W14 강의본의 비유동성 논의를 이어받는다 |
-
-## 14_TPA — W15 TPA
-
-| 자료 | 쪽 | 무엇을 다루나 |
-|---|---:|---|
-| [`TPA_Framework_Brief_Deck_v01.pdf`](14_TPA/TPA_Framework_Brief_Deck_v01.pdf) | 28 | TPA 설계 프레임 v0.1 — 밖의 자산·부채 → 헤지 가능성 R² → 딜 심사 → 거버넌스 세 조건, 5단계 절차와 명제 7개 |
-| [`13F_Predatory_Trading_3Agent_MBA_Deck.pdf`](14_TPA/13F_Predatory_Trading_3Agent_MBA_Deck.pdf) | 36 | 13F 전략적 공시와 포식적 거래 — 3-Agent 동적 게임 |
-
-두 편이 짝이다. `TPA_Framework_Brief_Deck`이 "TPA를 도입할지"가 아니라 "어느 기능에 얼마짜리 가치가 있는지"를 재는 5단계 절차를 세우고(리밸런싱 0~6bp 대 딜 심사 227bp), `13F_Predatory_Trading`이 그 심사 결과가 공시로 새어 나갈 때의 문제를 게임이론으로 푼다. 강의본을 본 뒤 프레임 → 13F 순서로 읽는다. IC 케이스에서 의결문에 쓸 반론을 찾을 때도 쓴다.
-
 ## 15_포식적거래 — W15 TPA · W06 LDI와 함께
 
 **본편 4부 + 워크북** (5편 · 133쪽) — 상대의 다음 주문이 선택이 아니라 제약일 때 생기는 전략 게임을 정의 → 기계적 흐름 → 시장구조 → 모형과 방어 순으로 따라간다. 2026년 9월 기준 공개 자료를 반영했다.
@@ -322,25 +245,7 @@ W12 강의본이 결론만 쓰는 대목의 근거다. Fama-French로 팩터의 
 | [`Predatory_Trading_Part4_Research_Defense.pdf`](15_%ED%8F%AC%EC%8B%9D%EC%A0%81%EA%B1%B0%EB%9E%98/Predatory_Trading_Part4_Research_Defense.pdf) | 31 | 3-Agent AFFD · Financial Resonance · 조기경보 대시보드(PredScore) · forced seller가 되지 않는 방어 · 실험 설계 |
 | [`Predatory_Trading_Workbook.pdf`](15_%ED%8F%AC%EC%8B%9D%EC%A0%81%EA%B1%B0%EB%9E%98/Predatory_Trading_Workbook.pdf) | 21 | B&P forced seller 예제 · gamma hedge · ETF 리셋·레버리지 · AMM sandwich · 연습문제 |
 
-Part 1 → 4 순서로 읽고, 계산은 워크북에서 손으로 따라간다. `14_TPA/`의 13F 덱을 먼저 보면 문제의식이 잡힌다. 연기금이 forced seller가 되는 조건(담보 spiral · UK LDI 2022)은 W06 LDI와도 이어진다.
-
-## 16_자율주행자산운용 — XS · 기말 팀 프로젝트
-
-| 자료 | 쪽 | 무엇을 다루나 |
-|---|---:|---|
-| [`Self_Driving_AM_Course_Based_Proposal_ZeroOne.pdf`](16_%EC%9E%90%EC%9C%A8%EC%A3%BC%ED%96%89%EC%9E%90%EC%82%B0%EC%9A%B4%EC%9A%A9/Self_Driving_AM_Course_Based_Proposal_ZeroOne.pdf) | 32 | Ang·Azimbayev·Kim(2026) *The Self-Driving Portfolio*의 감독형 운영체계를 이 과정의 16주 자산(강의 · 실습데이터 · IC · XS MVP)으로 조립하는 기안. 8개 구성요소 ↔ 주차 지도, IPS 자동 검증과 수치 사례, Reviewer·CIO Agent와 IC 절차, TPA 매핑, 되돌림 규칙과 RUN ID 감사 기록, 90일 일정과 신규 개발 3건 |
-| [`IPS_Investment_Policy_Statement_ZeroOne.pdf`](16_%EC%9E%90%EC%9C%A8%EC%A3%BC%ED%96%89%EC%9E%90%EC%82%B0%EC%9A%B4%EC%9A%A9/IPS_Investment_Policy_Statement_ZeroOne.pdf) | 44 | **투자정책서(IPS)** — 왜 문서로 약속하는가(네 가지 기능 · 실패 사례 · 문서 위계), 무엇을 적는가(RRTTLLU · 필요 수익률 · 위험허용도), 7단계 구축 절차와 TPA 사례, 3층 거버넌스와 위임 매트릭스, 운용사 · 패밀리오피스 · 개인으로의 확장. 기안이 IPS를 운영체계의 첫 제약으로 쓰므로 그 바탕이 된다 |
-| [`IPS_Clause_Examples_ZeroOne.pdf`](16_%EC%9E%90%EC%9C%A8%EC%A3%BC%ED%96%89%EC%9E%90%EC%82%B0%EC%9A%B4%EC%9A%A9/IPS_Clause_Examples_ZeroOne.pdf) | 38 | **IPS 조항 예문집** — IPS 덱의 예시편. 가상 기관 다섯 곳(한빛국부펀드 · 누리연금 · 새솔자산운용 · 가람 패밀리오피스 · 투자자 A)의 조항을 실제 문장으로 쓰고, 좋은 조항의 다섯 요소(주체 · 조건 · 수치 · 기한 · 예외)와 나쁜 예문을 고치는 법을 보인다. 기관명과 수치는 교육용 가정이다 |
-
-XS MVP를 출발 코드로 삼아 기관용 운영체계로 넓히는 기안이다. 16주 동안 배운 IPS · CMA · 최적화 · IC · TPA가 각각 어느 에이전트와 엔진의 명세가 되는지 한 장씩 짚으므로 과정 전체를 되짚는 정리로도 쓸 수 있다. IPS가 낯설면 `IPS_Investment_Policy_Statement`를 먼저 보고, 조항을 써 볼 때는 `IPS_Clause_Examples`를 옆에 둔다. W01 IPS 독해 과제의 배경 자료로도 쓴다.
-
-## 17_자율운용기금MVP — 기말 팀 프로젝트 · 공통 학습자료
-
-| 자료 | 쪽 | 무엇을 다루나 |
-|---|---:|---|
-| [`Endowment_MVP_Core_Concepts_Navy.pdf`](17_%EC%9E%90%EC%9C%A8%EC%9A%B4%EC%9A%A9%EA%B8%B0%EA%B8%88MVP/Endowment_MVP_Core_Concepts_Navy.pdf) | 51 | **자율운용 기금 MVP의 기본 개념** — 기금 목적 · 유동성 · 후보안 · 심의 규칙 · 자율 에이전트 설계를 정의 → 예제 → 설계 원칙 순서로 정리하고, 마지막에 팀별 자기 점검표를 둔다 |
-
-모든 팀이 프로포절과 MVP를 설계하고 점검할 때 쓰는 기본 지식이다. 예제 숫자는 USD 500M 규모의 가상 대학기금을 기준으로 한 교육용 값이다. 16_자율주행자산운용의 기안 · IPS와 함께 본다.
+Part 1 → 4 순서로 읽고, 계산은 워크북에서 손으로 따라간다. [`특강/10_W15_TPA/`](../%ED%8A%B9%EA%B0%95/10_W15_TPA/)의 13F 덱(`7_13F_Predatory_Trading_3Agent_MBA_Deck.pdf`)을 먼저 보면 문제의식이 잡힌다. 연기금이 forced seller가 되는 조건(담보 spiral · UK LDI 2022)은 W06 LDI와도 이어진다.
 
 ## 18_거버넌스된자기진화 — 자율운용 · 논문 리뷰
 
@@ -348,17 +253,7 @@ XS MVP를 출발 코드로 삼아 기관용 운영체계로 넓히는 기안이�
 |---|---:|---|
 | [`Steward_Governed_Self_Evolution_Deck.pdf`](18_%EA%B1%B0%EB%B2%84%EB%84%8C%EC%8A%A4%EB%90%9C%EC%9E%90%EA%B8%B0%EC%A7%84%ED%99%94/Steward_Governed_Self_Evolution_Deck.pdf) | 41 | **논문 리뷰 — 거버넌스된 자기진화와 자율 투자** (Steward, arXiv 2610.30557, NTU·UCL 2026.10) — 불변 코어를 가진 멀티에이전트 LLM 운용 시스템. 안전장치는 프롬프트가 아니라 코드와 타입 시스템에, 개선 신호는 자기평가가 아니라 결과로 계산한다. 5개월 라이브(페이퍼) 운용 기록 |
 
-자기 지시문을 고쳐 쓰는 에이전트가 자기 안전장치까지 고치지 못하게 하는 설계를 본다. 16_자율주행자산운용 · 17_자율운용기금MVP의 에이전트 설계와 함께 읽는다. 초과수익은 주장하지 않는 논문이다.
-
-## 19_세금효율투자_자산배치 — 특별 세션 · 개인 연금계좌
-
-| 자료 | 쪽 | 무엇을 다루나 |
-|---|---:|---|
-| [`Huang_Asset_Location_Korea_Deck_II.pdf`](19_%EC%84%B8%EA%B8%88%ED%9A%A8%EC%9C%A8%ED%88%AC%EC%9E%90_%EC%9E%90%EC%82%B0%EB%B0%B0%EC%B9%98/Huang_Asset_Location_Korea_Deck_II.pdf) | 50 | **Huang 모형과 한국형 자산배치 II** — 세후 기준으로 계좌를 고르는 법. 자산배분(얼마나)과 자산배치(어디에)의 분리 → 한국 상품별 · 계좌별 과세 → 김 교수 사례 → 동적 최적화로의 정교화 → Claude Code 구현 (2026년 11월 세제 기준) |
-| [`Huang_Asset_Location_Korea_Workbook_II.pdf`](19_%EC%84%B8%EA%B8%88%ED%9A%A8%EC%9C%A8%ED%88%AC%EC%9E%90_%EC%9E%90%EC%82%B0%EB%B0%B0%EC%B9%98/Huang_Asset_Location_Korea_Workbook_II.pdf) | 10 | **손계산 워크북** — 본편 김 교수 사례의 수치를 복리계수 네 개로 한 줄씩 따라 계산(배치 A · B → 1,000만 원 증분 → 손익분기 인출세율 → 세후 위험 재조정 → 연습문제) |
-| [`Huang_Asset_Location_Korea_Lecture_Notes_II.md`](19_%EC%84%B8%EA%B8%88%ED%9A%A8%EC%9C%A8%ED%88%AC%EC%9E%90_%EC%9E%90%EC%82%B0%EB%B0%B0%EC%B9%98/Huang_Asset_Location_Korea_Lecture_Notes_II.md) | — | 강의노트 — 같은 내용을 글로 정리(수식 포함) |
-
-한국에서는 «주식은 일반계좌, 채권은 연금계좌»라는 미국 교과서 규칙이 그대로 맞지 않는다. 국내주식인지 해외주식인지가 더 중요하고, 배치 기준은 세율이 아니라 계좌를 옮겼을 때의 세후 증분가치다. 세율 · 한도는 2026년 11월 기준이다.
+자기 지시문을 고쳐 쓰는 에이전트가 자기 안전장치까지 고치지 못하게 하는 설계를 본다. 특강 `11_XS_자율주행포트폴리오/`(옛 보충교재 16 · 17)의 에이전트 설계와 함께 읽는다. 초과수익은 주장하지 않는 논문이다.
 
 ---
 
@@ -370,4 +265,4 @@ XS MVP를 출발 코드로 삼아 기관용 운영체계로 넓히는 기안이�
   `stock-data-architecture-review`는 내부 데이터 구축 보고서를 검토한 것이라(작성자·이슈 번호는 지웠다)
   구독 범위·일정은 2026년 9월 시점 기준이다.
   인용할 때는 표지에 적힌 출처를 그대로 쓴다.
-- 여기에는 **PDF만 둔다**(`12_매크로전략/참고자료/`는 외부 원문 PDF를 그대로 둔다. 예외: `03_MVO와블랙리터맨/RMT공분산필터/`의 실습 노트북과 종목 목록 CSV). 저장소 규칙대로 편집 원본 PPTX는 올리지 않는다.
+- 여기에는 **PDF만 둔다**(예외: `03_MVO와블랙리터맨/RMT공분산필터/`의 실습 노트북과 종목 목록 CSV). 저장소 규칙대로 편집 원본 PPTX는 올리지 않는다.

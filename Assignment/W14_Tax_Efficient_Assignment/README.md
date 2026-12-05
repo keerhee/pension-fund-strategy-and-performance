@@ -6,7 +6,7 @@
 
 | 파일 | 쪽 | 내용 |
 |---|---:|---|
-| `KimProfessor_Final_Assignment_KR.pdf` | 8 | **과제 안내문** — 실습 1~4(단일 자산 검증 → LP와 λ·Z → QP → 10년 신규 현금 전략), HTML MVP 구현, ZIP 1개 + 시연 MP4 1개 제출 (docx 함께, 원본은 `특강/특강VI_세금효율투자/05_…`) |
+| `KimProfessor_Final_Assignment_KR.pdf` | 8 | **과제 안내문** — 실습 1~4(단일 자산 검증 → LP와 λ·Z → QP → 10년 신규 현금 전략), HTML MVP 구현, ZIP 1개 + 시연 MP4 1개 제출 (docx 함께, 원본은 `특강/08_W13_세금효율투자/세금효율투자_I/05_…`) |
 | `Tax_M2_M3_Deck.pdf` | 43 | **준비 강의 M2–M3** — 세후계수(1원이 10년 뒤 세후 몇 원)와 배치 LP·한계가치 Z. 과제의 실습 1·2에 대응 (pptx 함께) |
 | `Tax_M2_M3_Workbook.pdf` | 13 | M2–M3 손계산 워크북 (pptx 함께) |
 | `Tax_P2_P3_Problems.pdf` | 3 | 연습문제 P2–P3 — 세후계수와 배치 LP, 강의 예제와 다른 가계로 계산 1 + 판단 2 (md · docx 함께) |
@@ -22,4 +22,4 @@
 | `Tax_M2_M3_Package.zip` | — | M2–M3 묶음 원본(덱 · 워크북 · 연습문제 · 풀이). 낱개 파일과 같은 내용 |
 
 - 덱 · 워크북 · 모범답안 PDF는 Pretendard로 다시 변환했다. 연습문제 · 풀이 PDF는 수식이 들어 있어 받은 그대로(Noto Sans CJK) 두었다.
-- 2026-12-02 다운로드. 같은 날 모범답안을 점검해 III판을 만들었다(II판은 보관). 점검 기록은 `특강/특강VI_세금효율투자_II/_교수용/Model_Answer_Reconciliation_Note_INSTRUCTOR.md` 7절.
+- 2026-12-02 다운로드. 같은 날 모범답안을 점검해 III판을 만들었다(II판은 보관). 점검 기록은 `특강/08_W13_세금효율투자/_교수용/Model_Answer_Reconciliation_Note_INSTRUCTOR.md` 7절.
