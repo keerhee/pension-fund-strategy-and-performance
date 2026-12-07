@@ -1,0 +1,15 @@
+from google.colab import drive
+drive.mount('/content/drive')
+
+!git clone -q https://github.com/jaepil-choi/KAIST-BAF634-2025.git /content/qdl_repo
+%cd /content/qdl_repo
+!pip -q install pyarrow statsmodels
+
+# 드라이브의 data 폴더를 저장소 안의 data로 연결 (복사하지 않음)
+!ln -sfn "/content/drive/MyDrive/BAF634_data/data" /content/qdl_repo/data
+!ls data/chars data/factors
+
+# 한글 글꼴 (Colab)
+!apt-get -qq install fonts-nanum
+import matplotlib.pyplot as plt
+plt.rc("font", family="NanumGothic"); plt.rc("axes", unicode_minus=False)

@@ -8,7 +8,7 @@
 | [`2_Currency_Hedging_Main_III.pdf`](2_Currency_Hedging_Main_III.pdf) | 54 | **최적 통화헤지의 이론과 실무 III(본편)** — 기본 지식(환율 기호 · 선물환) → I 해외자산 수익과 최소분산 헤지 → II 기대수익 · 비용 · 부채 · 유동성 → III 부동산 오버헤지와 금액 최적화 → IV 기금 전체 · 다통화 → V Parametric 정책과 실증 검증 → VI 투자위원회 의결 케이스 → VII Claude Code로 구현하기 |
 | [`3_Currency_Hedging_Workbook.pdf`](3_Currency_Hedging_Workbook.pdf) | 22 | **최적 통화헤지 워크북** — 본편 결과를 손으로 다시 계산하는 연습문제 14개(어디 → 입력 → 출력 → 확인 → 피드백 다섯 칸) · 풀이와 투자위원회 의결문 두 건 예시 · 채점 기준 |
 
-순서는 강의본 → 본편(Main) → 워크북이며 파일명 앞 번호가 그 순서다. 세 편 모두 pptx 원본이 함께 있다. W13 전체 교재(`특강/05_W13_매크로투자/W13_Macro_CTA_Textbook_Navy`, 79장)는 특강 매크로투자 폴더에 두고 여기에는 통화 장만 둔다. 캐리 보충교재(`Supplementary_Modules/15_캐리_Carry_…`)와 함께 본다.
+순서는 강의본 → 본편(Main) → 워크북이며 파일명 앞 번호가 그 순서다. 세 편 모두 pptx 원본이 함께 있다. W13 전체 교재(`특강/05_W13_매크로투자/W13_Macro_CTA_Textbook_Navy`, 79장)는 특강 매크로투자 폴더에 두고 여기에는 통화 장만 둔다. 캐리 덱·워크북(`../05_W13_매크로투자/캐리_Carry_모든자산의기대수익률신호/`)와 함께 본다.
 
 ## 이력
 

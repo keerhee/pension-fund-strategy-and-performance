@@ -5,7 +5,8 @@
 | [`W13_Macro_CTA_Textbook_Navy.pdf`](W13_Macro_CTA_Textbook_Navy.pdf) | 글로벌 매크로와 CTA — 교과서판 79장. 국면·분산·추세·위험 크기·인플레이션·통화 헤지의 원리(계산 풀이·손계산 12장 포함). pptx 원본 함께 |
 | [`Soros_Reflexivity_Lecture_Navy.pdf`](Soros_Reflexivity_Lecture_Navy.pdf) | 재귀성과 호황·불황 사이클 — 조지 소로스 인터뷰로 읽는 글로벌 매크로, 33장(페데르센 『효율적으로 비효율적인 시장』 11.6~11.7절). pptx 원본 함께 |
 | [`Global_Macro_Strategy_ZeroOne.pdf`](Global_Macro_Strategy_ZeroOne.pdf) | 글로벌 매크로 전략 — 중앙은행에서 재귀성까지, 41장(같은 책 11.2~11.6절). pptx 원본 함께 |
-| [`Carry_Lecture_Deck.pdf`](Carry_Lecture_Deck.pdf) | 캐리 — 모든 자산의 기대수익률 신호(Koijen·Moskowitz·Pedersen·Vrugt 2018), 51장. 워크북은 `Supplementary_Modules/15_캐리_Carry_…` |
+| [`캐리_Carry_모든자산의기대수익률신호/`](캐리_Carry_모든자산의기대수익률신호/Carry_Lecture_Deck.pdf) | 캐리 — 모든 자산의 기대수익률 신호(Koijen·Moskowitz·Pedersen·Vrugt 2018). 강의 덱 51장 · 손계산 워크북 11장, pptx 함께 |
+| [`퀀트엣지_글로벌매크로전략_케이스덱·워크북/`](퀀트엣지_글로벌매크로전략_케이스덱·워크북/Quantedge_Macro_Strategy_Lecture.pdf) | 퀀트엣지 글로벌 매크로 전략 — 케이스 덱 39장 · 워크북 16장, pptx 함께 |
 | [`Global_Macro_Masterclass/`](Global_Macro_Masterclass/) | 글로벌 매크로 마스터클래스: 본 덱 50장(테일러 준칙 같은 기계적 룰에서 소로스의 재귀성까지, 거시 대시보드 만들기) · 손계산 워크북 13장(테일러 준칙 2문제, 포지션 손익 2문제) · 케이스 「글로벌 매크로의 연금술 — 재귀성과 비대칭」 46장(『금융의 연금술』, 레버리지·LTV 순환). pptx 원본 함께 |
 
 - 2026-12-05 `연기금후반부_보충/`에서 옮겨 와 특강으로 묶었다(원래 W13 본교재).
@@ -39,3 +40,4 @@
 | [`Global Asset Allocation in Fixed Income Markets`](0_%EA%B8%B0%EC%B4%88_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5%EA%B0%95%EC%9D%98/%EC%B0%B8%EA%B3%A0%EC%9E%90%EB%A3%8C/Ramaswamy_1997_Global_Asset_Allocation_in_Fixed_Income_Markets_BIS_WP46.pdf) | 35 | Ramaswamy, BIS Working Paper 46 (1997) |
 | [`Tips from TIPS: the Informational Content of TIPS Prices`](0_%EA%B8%B0%EC%B4%88_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5%EA%B0%95%EC%9D%98/%EC%B0%B8%EA%B3%A0%EC%9E%90%EB%A3%8C/DAmico_Kim_Wei_2016_Tips_from_TIPS_FEDS_2014-024.pdf) | 88 | D’Amico·Kim·Wei, Fed FEDS 2014-024 (2016 개정판) |
 | [`Getting to the Core: Inflation Risks within and across Asset Classes`](0_%EA%B8%B0%EC%B4%88_%EB%A7%A4%ED%81%AC%EB%A1%9C%EC%A0%84%EB%9E%B5%EA%B0%95%EC%9D%98/%EC%B0%B8%EA%B3%A0%EC%9E%90%EB%A3%8C/Roussanov_Fang_Liu_Getting_to_the_Core_Inflation_Risks_Wharton_Webinar.pdf) | 24 | Roussanov·Fang·Liu, Wharton Jacobs Levy 웨비나 슬라이드 |
+- 2026-12-06 `Supplementary_Modules/`의 캐리(15)와 퀀트엣지(12)를 폴더째 옮겼다. 캐리 덱 PDF는 여기 있던 11-22 판(Pretendard)을 캐리 폴더로 넣고, 모듈에 있던 11-12 판은 `캐리_…/_이전판/`에 두었다.

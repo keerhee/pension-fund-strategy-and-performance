@@ -10,7 +10,7 @@ W11 파이널 과제(팩터 오디션)를 이어, 전략을 증거 게이트로 
 | [`EG_Strategy_Vault_Workbook.pdf`](EG_Strategy_Vault_Workbook.pdf) | 11 | **전략 금고 손계산 워크북** |
 
 - 설계 문서 `NeoQuant_Factor_Audition_Design_v0.2.md`, 규칙 초안 `rules_v0.2.yaml`이 함께 있다. pptx 원본은 공개 저장소에 올리지 않는다.
-- W11 과제 본편은 [`Assignment/W11_Final_Assignment_Factor_Audition/`](../../Assignment/W11_Final_Assignment_Factor_Audition/).
+- W11 과제 본편은 [`Assignment/W11_파이널과제_팩터오디션/`](../../Assignment/W11_파이널과제_팩터오디션/).
 - 2026-12-05 `연기금후반부/`(2026-11-22 받은 `연기금후반부수업.zip`)에서 옮겨 특강으로 묶었다.
 
 

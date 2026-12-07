@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" style="font-family: Pretendard, 'Noto Sans CJK KR', 'Noto Sans KR', sans-serif">
+  <title>계층적 경험적 베이지안 수축 — 지역 단계 확장안</title>
+  <desc>잡음이 큰 알파일수록 위 계층 쪽으로 더 많이 당겨진다. 전체, 군집, 팩터, 지역 네 층에서 각 층의 추정값이 바로 위 계층 값과 섞이며, 예시에서 한국 알파는 -5.0에서 2.5로, 미국 알파는 6.0에서 3.75로 이동한다.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="11.25" markerHeight="11.25" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M2 2 L10 6 L2 10" data-stroke-role="focus" fill="none" stroke="#2E6DA4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="ahg" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="11.25" markerHeight="11.25" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M2 2 L10 6 L2 10" data-stroke-role="positive" fill="none" stroke="#3F8F72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect data-fill-role="canvas" fill="#F7F7F5" x="0" y="0" width="1600" height="1000"/>
+
+  <!-- header -->
+  <text x="80" y="70" data-fill-role="muted" fill="#636A75" font-size="16" dominant-baseline="central">계층적 경험적 베이지안 수축, 지역 단계를 더한 확장안 (예시 수치)</text>
+  <rect data-fill-role="focus" fill="#2E6DA4" x="60" y="99" width="6" height="38" rx="3"/>
+  <text x="80" y="118" data-fill-role="ink" fill="#252B35" font-size="40" font-weight="700" dominant-baseline="central">잡음이 큰 알파일수록 위 계층 쪽으로 더 많이 당겨진다</text>
+  <text x="80" y="166" data-fill-role="muted" fill="#636A75" font-size="20" dominant-baseline="central">전체 → 군집 → 팩터 → 지역. 각 층의 추정값은 바로 위 계층의 값과 섞인다</text>
+
+  <!-- ===== left panel: hierarchy ===== -->
+  <rect data-fill-role="surface" data-stroke-role="rule" fill="#FFFFFF" stroke="#DEE0E2" stroke-width="1" x="60" y="210" width="920" height="730" rx="16"/>
+  <text x="84" y="246" data-fill-role="ink" fill="#252B35" font-size="22" font-weight="700" dominant-baseline="central">4단 계층과 수축 방향</text>
+
+  <!-- level labels -->
+  <g font-size="18" font-weight="700" data-fill-role="focus" fill="#2E6DA4">
+    <text x="84" y="299" dominant-baseline="central">1층 전체</text>
+    <text x="84" y="449" dominant-baseline="central">2층 군집</text>
+    <text x="84" y="599" dominant-baseline="central">3층 팩터</text>
+    <text x="84" y="804" dominant-baseline="central">4층 지역</text>
+  </g>
+  <g font-size="15" data-fill-role="muted" fill="#636A75">
+    <text x="84" y="321" dominant-baseline="central">출발점</text>
+    <text x="84" y="471" dominant-baseline="central">군집 간 분산</text>
+    <text x="84" y="621" dominant-baseline="central">군집 안 분산</text>
+    <text x="84" y="826" dominant-baseline="central">지역 간 분산</text>
+  </g>
+
+  <!-- gray tree links (other branches) -->
+  <g fill="none" data-stroke-role="external-line" stroke="#B9BCC1" stroke-width="2">
+    <path d="M590 420 V385"/>
+    <path d="M850 420 V385 H590"/>
+    <path d="M590 570 V535 H330"/>
+    <path d="M850 570 V535 H590"/>
+  </g>
+
+  <!-- highlighted shrink path (child -> parent, arrow up) -->
+  <g fill="none" data-stroke-role="focus" stroke="#2E6DA4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M305 760 V712 H330"/>
+    <path d="M495 760 V712 H330"/>
+    <path d="M330 712 V662" marker-end="url(#ah)"/>
+    <path d="M330 570 V512" marker-end="url(#ah)"/>
+    <path d="M330 420 V385 H590 V362" marker-end="url(#ah)"/>
+  </g>
+
+  <!-- L1 overall -->
+  <rect data-fill-role="edge-fill" data-stroke-role="edge-line" fill="#EAF0F6" stroke="#2E6DA4" stroke-width="1.5" x="440" y="270" width="300" height="80" rx="10"/>
+  <text x="590" y="299" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" data-fill-role="edge-ink" fill="#193C5A">전체 평균</text>
+  <text x="590" y="320" text-anchor="middle" dominant-baseline="central" font-size="16" data-fill-role="edge-ink" fill="#193C5A">모든 팩터의 출발점 1.0</text>
+
+  <!-- L2 clusters -->
+  <rect data-fill-role="edge-fill" data-stroke-role="edge-line" fill="#EAF0F6" stroke="#2E6DA4" stroke-width="1.5" x="220" y="420" width="220" height="80" rx="10"/>
+  <text x="330" y="449" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" data-fill-role="edge-ink" fill="#193C5A">모멘텀 군집</text>
+  <text x="330" y="470" text-anchor="middle" dominant-baseline="central" font-size="16" data-fill-role="edge-ink" fill="#193C5A">중심 2.0</text>
+
+  <rect data-fill-role="data-fill" data-stroke-role="external-line" fill="#F4F5F5" stroke="#B9BCC1" stroke-width="1" x="480" y="420" width="220" height="80" rx="10"/>
+  <text x="590" y="449" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" data-fill-role="muted" fill="#636A75">가치 군집</text>
+  <text x="590" y="470" text-anchor="middle" dominant-baseline="central" font-size="16" data-fill-role="muted" fill="#636A75">다른 군집</text>
+
+  <rect data-fill-role="data-fill" data-stroke-role="external-line" fill="#F4F5F5" stroke="#B9BCC1" stroke-width="1" x="740" y="420" width="220" height="80" rx="10"/>
+  <text x="850" y="449" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" data-fill-role="muted" fill="#636A75">수익성 군집</text>
+  <text x="850" y="470" text-anchor="middle" dominant-baseline="central" font-size="16" data-fill-role="muted" fill="#636A75">다른 군집</text>
+
+  <!-- L3 factors -->
+  <rect data-fill-role="edge-fill" data-stroke-role="edge-line" fill="#EAF0F6" stroke="#2E6DA4" stroke-width="1.5" x="220" y="570" width="220" height="80" rx="10"/>
+  <text x="330" y="599" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" data-fill-role="edge-ink" fill="#193C5A">팩터 X</text>
+  <text x="330" y="620" text-anchor="middle" dominant-baseline="central" font-size="16" data-fill-role="edge-ink" fill="#193C5A">팩터 수준 3.0</text>
+
+  <rect data-fill-role="data-fill" data-stroke-role="external-line" fill="#F4F5F5" stroke="#B9BCC1" stroke-width="1" x="480" y="570" width="220" height="80" rx="10"/>
+  <text x="590" y="599" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" data-fill-role="muted" fill="#636A75">팩터 Y</text>
+  <text x="590" y="620" text-anchor="middle" dominant-baseline="central" font-size="16" data-fill-role="muted" fill="#636A75">같은 군집의 팩터</text>
+
+  <rect data-fill-role="data-fill" data-stroke-role="external-line" fill="#F4F5F5" stroke="#B9BCC1" stroke-width="1" x="740" y="570" width="220" height="80" rx="10"/>
+  <text x="850" y="599" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" data-fill-role="muted" fill="#636A75">팩터 Z</text>
+  <text x="850" y="620" text-anchor="middle" dominant-baseline="central" font-size="16" data-fill-role="muted" fill="#636A75">같은 군집의 팩터</text>
+
+  <!-- L4 regions -->
+  <rect data-fill-role="edge-fill" data-stroke-role="edge-line" fill="#EAF0F6" stroke="#2E6DA4" stroke-width="1.5" x="220" y="760" width="170" height="110" rx="10"/>
+  <text x="305" y="789" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" data-fill-role="edge-ink" fill="#193C5A">미국</text>
+  <text x="305" y="815" text-anchor="middle" dominant-baseline="central" font-size="16" data-fill-role="edge-ink" fill="#193C5A">6.0 → 3.75</text>
+  <text x="305" y="839" text-anchor="middle" dominant-baseline="central" font-size="15" data-fill-role="edge-ink" fill="#193C5A">신뢰 비중 1/4</text>
+
+  <rect data-fill-role="compute-fill" data-stroke-role="positive" fill="#ECF4F1" stroke="#3F8F72" stroke-width="2" x="410" y="760" width="170" height="110" rx="10"/>
+  <text x="495" y="789" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" data-fill-role="compute-ink" fill="#234F3F">한국</text>
+  <text x="495" y="815" text-anchor="middle" dominant-baseline="central" font-size="16" data-fill-role="compute-ink" fill="#234F3F">−5.0 → 2.5</text>
+  <text x="495" y="839" text-anchor="middle" dominant-baseline="central" font-size="15" data-fill-role="compute-ink" fill="#234F3F">신뢰 비중 1/16</text>
+
+  <text font-size="17" data-fill-role="ink" fill="#252B35">
+    <tspan x="616" y="792">표본이 짧은 한국은 잡음이 커서</tspan>
+    <tspan x="616" y="818">팩터 수준 쪽으로 거의 다 당겨진다.</tspan>
+    <tspan x="616" y="844" data-fill-role="muted" fill="#636A75">미국은 표본이 길어 덜 당겨진다.</tspan>
+  </text>
+
+  <!-- legend -->
+  <path d="M84 912 H130" fill="none" data-stroke-role="focus" stroke="#2E6DA4" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ah)"/>
+  <text x="146" y="912" dominant-baseline="central" font-size="15" data-fill-role="muted" fill="#636A75">화살표는 추정값을 바로 위 계층 쪽으로 당기는 방향이다. 아래층일수록 잡음이 크다</text>
+
+  <!-- ===== right panel: movement ===== -->
+  <rect data-fill-role="surface" data-stroke-role="rule" fill="#FFFFFF" stroke="#DEE0E2" stroke-width="1" x="1020" y="210" width="520" height="730" rx="16"/>
+  <text x="1044" y="246" data-fill-role="ink" fill="#252B35" font-size="22" font-weight="700" dominant-baseline="central">추정값은 팩터 수준 쪽으로 이동한다</text>
+
+  <!-- factor-level guide -->
+  <path d="M1344.3 312 V560" fill="none" data-stroke-role="focus" stroke="#2E6DA4" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="1344.3" y="296" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700" data-fill-role="focus" fill="#2E6DA4">팩터 수준 3.0</text>
+
+  <!-- Korea row -->
+  <text x="1044" y="346" dominant-baseline="central" font-size="17" font-weight="700" data-fill-role="ink" fill="#252B35">한국 (신뢰 비중 1/16)</text>
+  <path d="M1108 382 H1314" fill="none" data-stroke-role="positive" stroke="#3F8F72" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ahg)"/>
+  <circle cx="1095.1" cy="382" r="7" data-fill-role="surface" data-stroke-role="muted" fill="#FFFFFF" stroke="#636A75" stroke-width="2"/>
+  <circle cx="1328.7" cy="382" r="8" data-fill-role="positive" fill="#3F8F72"/>
+  <text x="1095.1" y="410" text-anchor="middle" dominant-baseline="central" font-size="16" data-fill-role="muted" fill="#636A75">−5.0</text>
+  <text x="1320" y="410" text-anchor="end" dominant-baseline="central" font-size="16" font-weight="700" data-fill-role="compute-ink" fill="#234F3F">2.5</text>
+
+  <!-- US row -->
+  <text x="1044" y="456" dominant-baseline="central" font-size="17" font-weight="700" data-fill-role="ink" fill="#252B35">미국 (신뢰 비중 1/4)</text>
+  <path d="M1425 492 H1382" fill="none" data-stroke-role="positive" stroke="#3F8F72" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ahg)"/>
+  <circle cx="1437.7" cy="492" r="7" data-fill-role="surface" data-stroke-role="muted" fill="#FFFFFF" stroke="#636A75" stroke-width="2"/>
+  <circle cx="1367.6" cy="492" r="8" data-fill-role="positive" fill="#3F8F72"/>
+  <text x="1437.7" y="520" text-anchor="middle" dominant-baseline="central" font-size="16" data-fill-role="muted" fill="#636A75">6.0</text>
+  <text x="1367.6" y="520" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700" data-fill-role="compute-ink" fill="#234F3F">3.75</text>
+
+  <!-- axis -->
+  <path d="M1064 560 H1500" fill="none" data-stroke-role="muted" stroke="#636A75" stroke-width="1.5"/>
+  <g fill="none" data-stroke-role="muted" stroke="#636A75" stroke-width="1.5">
+    <path d="M1095.1 554 V566"/><path d="M1250.9 554 V566"/><path d="M1437.7 554 V566"/>
+  </g>
+  <g font-size="15" data-fill-role="muted" fill="#636A75" text-anchor="middle">
+    <text x="1095.1" y="584" dominant-baseline="central">−5</text>
+    <text x="1250.9" y="584" dominant-baseline="central">0</text>
+    <text x="1437.7" y="584" dominant-baseline="central">6</text>
+  </g>
+  <circle cx="1068" cy="616" r="6" data-fill-role="surface" data-stroke-role="muted" fill="#FFFFFF" stroke="#636A75" stroke-width="2"/>
+  <text x="1082" y="616" dominant-baseline="central" font-size="15" data-fill-role="muted" fill="#636A75">OLS 추정 알파</text>
+  <circle cx="1240" cy="616" r="7" data-fill-role="positive" fill="#3F8F72"/>
+  <text x="1254" y="616" dominant-baseline="central" font-size="15" data-fill-role="muted" fill="#636A75">사후 평균 (연 %)</text>
+
+  <!-- takeaway cards -->
+  <rect data-fill-role="edge-fill" data-stroke-role="edge-line" fill="#EAF0F6" stroke="#2E6DA4" stroke-width="1" x="1044" y="652" width="472" height="78" rx="10"/>
+  <text x="1064" y="680" dominant-baseline="central" font-size="18" font-weight="700" data-fill-role="edge-ink" fill="#193C5A">잡음이 클수록 많이 당긴다</text>
+  <text x="1064" y="703" dominant-baseline="central" font-size="15" data-fill-role="edge-ink" fill="#193C5A">한국의 신뢰 비중은 1/16, 미국은 1/4이다</text>
+
+  <rect data-fill-role="edge-fill" data-stroke-role="edge-line" fill="#EAF0F6" stroke="#2E6DA4" stroke-width="1" x="1044" y="740" width="472" height="78" rx="10"/>
+  <text x="1064" y="768" dominant-baseline="central" font-size="18" font-weight="700" data-fill-role="edge-ink" fill="#193C5A">위 계층도 다시 당겨진다</text>
+  <text x="1064" y="791" dominant-baseline="central" font-size="15" data-fill-role="edge-ink" fill="#193C5A">군집 중심은 전체 평균 쪽으로 수축한다</text>
+
+  <rect data-fill-role="compute-fill" data-stroke-role="positive" fill="#ECF4F1" stroke="#3F8F72" stroke-width="1.5" x="1044" y="828" width="472" height="78" rx="10"/>
+  <text x="1064" y="856" dominant-baseline="central" font-size="18" font-weight="700" data-fill-role="compute-ink" fill="#234F3F">한국 판정이 바뀐다</text>
+  <text x="1064" y="879" dominant-baseline="central" font-size="15" data-fill-role="compute-ink" fill="#234F3F">한국만 수축하면 0.25, 계층을 쓰면 2.5다</text>
+</svg>

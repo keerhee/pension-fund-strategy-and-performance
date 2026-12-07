@@ -1,0 +1,119 @@
+# NeoQuant 팩터 오디션 판정 규칙 — 초안 v0.2 (v0.1: rules.yaml 보관)
+# v0.2 변경: 작은 계열 병합과 Ward 민감도, 4단계 전량 정리, 즉시 정리 사유
+# 이 파일은 확정 후 커밋하고 SHA-256 해시를 registration.md 와 런 설정에 기록한다.
+# 확정 이후에는 PreToolUse 훅이 Edit·Write 를 막는다.
+# 변경은 proposals/ 에 제안서로만 올리고, CIO 승인 시 새 버전 파일을 만든다.
+
+version: 1
+draft_revision: "0.2"
+status: draft            # 확정 시 registered 로 바꾸고 커밋한다
+registered_commit: null  # 등록 커밋 해시
+registered_sha256: null  # 이 파일의 SHA-256
+
+periods:
+  discovery: ["2022-01-01", "2023-12-31"]   # 중복 제거와 군집 구성에만 쓴다
+  selection: ["2024-01-01", "2024-12-31"]   # 사후 t 계산과 인증
+  locked:    ["2025-01-01", "2025-12-31"]   # 규칙 비교 평가에 단 한 번 연다
+  live_start: "2026-01-01"                  # 월간 리뷰 표본 누적 시작
+
+returns:
+  frequency: daily
+  net_of: [fees, slippage, funding]
+  market_proxy: top_liquidity_perp_capweighted   # 정의 확정 필요
+  hac_lags: 5                                    # Newey-West 시차(일)
+
+dedupe:                       # 교차 런 중복 제거
+  fingerprint_abs_rank_corr: 0.95
+  discovery_return_corr: 0.70
+  keep_by: discovery_sharpe   # 선택 연도 성과로 고르지 않는다
+
+clustering:
+  decision_method: card_family   # 판정에 쓰는 군집. 선택 연도를 열기 전에 확정한다
+  min_family_size: 3             # 설계상 하한(표준값 아님)
+  small_family_rule: merge_to_nearest_family
+  merge_metric: discovery_return_corr_to_family_mean   # 발굴 기간 수익률만 쓴다
+  sensitivity:
+    method: ward                 # JKP 원형
+    data: discovery
+    n_clusters: auto_match_family_count
+    used_for_decision: false     # 안건서 부록에 싣고 판정에는 쓰지 않는다
+
+eb_engine:
+  prior_mean_alpha_o: 0.0     # 회의적 사전분포. 추정값은 민감도로만 보고
+  report_estimated_alpha_o: true
+  covariance: ledoit_wolf
+  variance_estimation: max_likelihood
+  variance_floor: 0.0
+  required_tests: [zero_variance, infinite_variance, recovery_sim, family_only_sim]
+
+certification:                # 북 편입 조건 (이중 관문안)
+  bh_fdr_q: 0.10
+  post_t_min: 1.96
+  min_selection_days: 200
+  require: [bh_fdr, post_t]   # 현행 유지안이면 [bh_fdr] 로 확정
+
+book:
+  entry_post_t: 1.96
+  exit_post_t: 1.00           # 이력 구간: 편입과 퇴출 기준을 다르게 둔다
+  review_frequency: monthly
+  max_family_weight: null     # 맨데이트와 맞춰 확정 필요
+  exit_by_drawdown_alone: false
+
+drawdown_ladder:              # 기준은 목표 변동성의 배수
+  unit: target_vol_multiple
+  stage1: {threshold: -0.5, action: report_cause,          actor: agent}
+  stage2: {threshold: -1.0, action: retest_and_regime_check, actor: agent}
+  stage3:
+    threshold: -1.5
+    keep_if_prob_alpha_pos: 0.90
+    else_action: halve_risk
+    actor: agent              # 위험 축소만 자동 실행
+    early_exit_review:        # 예상 밖 손실이면서 확률 미달이면 임시 IC
+      requires: [unexpected_loss, prob_alpha_pos_below_0.90]
+      action: convene_adhoc_ic_exit_agenda
+  stage4:                     # 생존 바닥: 통계 판정과 관계없이 정리
+    threshold: -2.0
+    action: liquidate_and_delist
+    ignore_prob_alpha_pos: true
+    actor: agent              # 위험 축소이므로 자동 실행, 사후 보고
+    reentry: new_audition_and_cio_approval
+  recovery:
+    threshold: -0.5
+    action: restore_risk      # 3단계에서 줄인 위험만 대상
+    applies_to_stage4: false
+    actor: named_human        # 위험을 늘리는 행동은 사람이 승인한다
+  regime_classifier_version: null   # 카드 작성 때와 같은 분류기, 버전 확정 필요
+  mandate_limits_override: true     # 맨데이트 리스크 한도 11개가 우선한다
+
+full_exit:                    # 원장에서 완전히 내리는 경우는 이 다섯 가지뿐이다
+  statistical:  {trigger: post_t_below_1.00_at_monthly_review, actor: CIO,   reentry: new_audition_and_cio_approval}
+  early:        {trigger: stage3_unexpected_loss_and_prob_below_0.90, actor: CIO, reentry: new_audition_and_cio_approval}
+  survival:     {trigger: drawdown_stage4, actor: agent, reentry: new_audition_and_cio_approval}
+  mandate:      {trigger: mandate_limit_breach_not_fixable_by_resizing, actor: agent, reentry: cause_resolved_and_cio_approval}
+  operational:
+    trigger: [delisting, data_feed_outage, code_failure, exchange_outage]
+    actor: agent
+    reentry: cause_resolved_and_cio_approval
+  agent_actions_reported_in: monitor/kill_log.md
+
+rule_comparison:              # 봉인 구간에서 한 번만 실행
+  rules:
+    A_current:    {entry: bh_fdr,           exit: not_bh_fdr}
+    B_bayes:      {entry: post_t_1.96,      exit: post_t_below_1.00}
+    C_dual_gate:  {entry: bh_fdr_and_post_t, exit: post_t_below_1.00}
+  metrics: [sharpe, market_alpha, turnover, false_discovery]
+  false_discovery_def: post_entry_alpha_negative
+  changes_rules: false        # 결과는 v2 제안의 근거로만 쓴다
+
+governance:
+  search_loop_may_import_audition: false   # 위반 시 빌드 실패
+  agent_may_edit_rules: false
+  proposals_dir: proposals/
+  approver: CIO
+  versioning: new_file_per_version         # 덮어쓰지 않고 새 파일로 보관
+
+ic_agenda:
+  path: ic/IC_{YYYY-MM}.md
+  numbers_from_outputs_only: true
+  reasons_in_full_sentences: true
+  off_rule_criteria: proposal_only

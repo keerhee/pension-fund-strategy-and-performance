@@ -9,5 +9,5 @@
 | [`Momentum_CSMOM_vs_TSMOM_III.pdf`](Momentum_CSMOM_vs_TSMOM_III.pdf) | 31 | **모멘텀 투자의 두 갈래** — 횡단면과 시계열. 손계산 워크북 [`…Workbook_II.pdf`](Momentum_CSMOM_vs_TSMOM_Workbook_II.pdf) 10쪽 |
 
 - `빅데이터_팩터동물원.pdf`(59쪽, 외부 저작물)와 그림 `hierarchical_shrinkage.svg`는 로컬 참고용이다.
-- 이미 다른 곳에 있어 넣지 않은 것: 캐리 덱·워크북 → `Supplementary_Modules/15_캐리_Carry_모든자산의기대수익률신호/`, 팩터 동물원 재현 덱·워크북 → `Supplementary_Modules/13_팩터동물원_재현성_다중검정·계층수축/`, `W12_1_팩터투자_강의본.pdf` → `W12_팩터투자/`.
+- 이미 다른 곳에 있어 넣지 않은 것: 캐리 덱·워크북 → `../../05_W13_매크로투자/캐리_Carry_모든자산의기대수익률신호/`, 팩터 동물원 재현 덱·워크북 → `../팩터동물원_재현성_다중검정·계층수축/`, `W12_1_팩터투자_강의본.pdf` → `W12_팩터투자/`.
 - 2026-12-05 `연기금후반부/`에서 옮겨 특강 W12 팩터투자 안에 넣었다.
